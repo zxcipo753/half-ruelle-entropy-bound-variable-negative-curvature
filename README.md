@@ -1,3 +1,5 @@
+Archive: https://doi.org/10.5281/zenodo.25679154 (Concept DOI: https://doi.org/10.5281/zenodo.25679153)
+
 # The half-Ruelle entropy bound for quantum limits in variable negative curvature
 
 Qian Peng and Peiwei Wu  
