@@ -1,0 +1,576 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[textwidth=6.28in,textheight=9.02in,centering,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={The half-Ruelle entropy bound for quantum limits in variable negative curvature},pdfauthor={Qian Peng and Peiwei Wu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+
+\title{\vspace{-2em}\Large\bfseries The half-Ruelle entropy bound for quantum limits\\[2pt]
+in variable negative curvature}
+\author{Qian Peng\thanks{Corresponding author: z5682221@gmail.com.} \and Peiwei Wu}
+\date{December 27, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+On every smooth closed manifold of strictly negative sectional curvature, the entropy of a quantum limit is at least half the mean sum of its positive Lyapunov exponents.
+We prove this for limits that may be nonergodic, in all dimensions $d\ge2$, including normalized quasimodes of $-h^2\Delta_g$ at energy one with residual $o(h/\log(1/h))$.
+We interpolate a weighted sum of ordered quantum histories and recover a classical average by differentiating at zero.
+At minimum curvature $-4$, the resulting bound improves the Anantharaman--Koch--Nonnenmacher bound by $\ell-1$ in complex dimension $\ell$, by $2\ell-2$ in quaternionic dimension $\ell$ ($\ell\ge2$), and by $4$ on quotients of the Cayley hyperbolic plane.
+In dimensions $d\ge3$ a locally uniform improvement over the same bound holds on a $C^2$-open dense family of negatively curved metrics. These gains leave open strictness above the half-Ruelle threshold in general.
+\end{abstract}
+
+\section{Introduction}
+
+How much of the expansion of the geodesic flow must appear in a quantum limit?
+Ruelle's inequality bounds the entropy of any invariant measure from above by its mean unstable expansion. Anantharaman, Koch and Nonnenmacher (AKN) asked whether quantum limits must retain at least half of this quantity \cite[(2.6)]{AKN}. We prove this under strict negative sectional curvature. The general case of Anosov geodesic flows remains outside our argument.
+
+Let $(M^d,g)$ be smooth and closed, with $d\ge2$ and strictly negative sectional curvature. Write $X=S^*M$, let $g^t$ be the unit-speed geodesic flow, and put $n=d-1$. We use natural logarithms. For a flow-invariant probability $\mu$ write $h_\mu=h_{\mathrm{KS}}(\mu,g^1)$ and set
+\[
+ J^u(x)=\log|\det(Dg^1_x|_{E^u_x})|,\qquad
+ D_\mu=\int_X J^u\,d\mu,\qquad
+ b=\lim_{t\to\infty}\frac1t\log\sup_{x\in X}\|Dg^t_x\|.
+\]
+Subadditivity gives the limit defining $b$. Changing the unstable volume adds a coboundary to $J^u$. By the multiplicative ergodic theorem, $D_\mu$ averages the sum of the $n$ positive Lyapunov exponents with multiplicity. Thus $h_\mu\le D_\mu\le nb$.
+
+\begin{theorem}[Half-Ruelle bound]\label{th:half}
+Fix the metric, put $H_h=-h^2\Delta_g$ and $L=\log(1/h)$, and suppose that as $h\downarrow0$,
+\[
+ \|u_h\|_{L^2(M)}=1,\qquad \|(H_h-1)u_h\|_{L^2(M)}=o(h/L).
+\]
+Every semiclassical limit $\mu$ of this sequence satisfies
+\begin{equation}\label{eq:1}
+ h_{\mathrm{KS}}(\mu,g^1)\ge \tfrac12 D_\mu .
+\end{equation}
+\end{theorem}
+
+This includes Laplace eigenfunctions. The conclusion concerns the total entropy of the limit. It asserts neither realization of prescribed invariant mixtures nor an inequality for each of their components. We may assume connectedness in the proof. On finitely many components pass to limits of the squared masses and normalize the restrictions of positive limiting mass. Each retains the residual estimate, and affinity of entropy gives \eqref{eq:1}.
+
+\subsection{Comparison with the AKN bound}
+In our expanding convention the lower bound for eigenfunctions in \cite[Theorem~2.1, (2.3)]{AKN} is $D_\mu-nb/2$. The backward determinant in that formula gives the same integrated expansion after reversing the sign. For quasimodes we use the term \emph{AKN bound} for this numerical expression. Theorem~\ref{th:half} gives
+\begin{equation}\label{eq:2}
+ h_\mu-(D_\mu-nb/2)
+ \ge \frac{nb-D_\mu}{2}
+ =\frac12\int_X\sum_{i=1}^n(b-\chi_i^+(x))\,d\mu(x),
+\end{equation}
+where $\chi_i^+$ are the positive exponents. The two lower bounds coincide precisely when every $\chi_i^+$ equals $b$ almost everywhere. On a complex hyperbolic surface with exponents $1,1,2$, for example, the AKN bound is $1$ and the half-Ruelle bound is $2$. The gain of one is consistent with equality at half.
+
+\begin{corollary}[Nonreal rank one]\label{th:rank}
+On a closed quotient of any space in the table, normalized to minimum curvature $-4$, the difference between the lower bounds is the stated gain, independently of the quotient. The multiplicities of rates $1,2$ are denoted by $m,r$.
+\end{corollary}
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Universal cover & $(m,r)$ & AKN & $D_\mu/2$ & Gain\\
+\midrule
+Complex hyperbolic, $\ell\ge2$ & $(2\ell-2,1)$ & $1$ & $\ell$ & $\ell-1$\\
+Quaternionic hyperbolic, $\ell\ge2$ & $(4\ell-4,3)$ & $3$ & $2\ell+1$ & $2\ell-2$\\
+Cayley hyperbolic plane & $(8,7)$ & $7$ & $11$ & $4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{proof}
+The parallel normal curvature operator has eigenvalues $-1,-4$ with the indicated multiplicities \cite[\S8]{WP}. The expanding Jacobi fields therefore have rates $1,2$, so $D_\mu=m+2r$, $n=m+r$ and $b=2$. The AKN expression equals $r$, as does the positive-part expression of Anantharaman and Silberman \cite[Theorems~1.6--1.7]{AS} in this setting. Subtraction gives $m/2$.
+\end{proof}
+
+\begin{theorem}[Locally uniform gain]\label{th:dense}
+Let $M^d$ be closed and connected, $d\ge3$, and admit a negatively curved metric. Among the smooth strictly negatively curved metrics on $M$ there is a $C^2$-open dense family of variable-curvature metrics with the following property. Each member has a neighborhood and a constant $\epsilon>0$ such that
+\begin{equation}\label{eq:3}
+ h_\mu\ge D_\mu-nb/2+\epsilon
+\end{equation}
+for every limit in Theorem~\ref{th:half} on every metric in the neighborhood. All quantities are evaluated on the fixed metric defining the limit. Every metric in Corollary~\ref{th:rank} has this neighborhood property, and every real hyperbolic metric can be approximated in $C^\infty$ by metrics with the property.
+\end{theorem}
+
+The constant may vary between neighborhoods. The density assertion uses the $C^2$ topology. Neither \eqref{eq:2} nor \eqref{eq:3} gives a general strict gap above $D_\mu/2$. In real curvature $-1$ the two comparison bounds coincide at $n/2$. For that case Peng and Wu \cite{PW} prove a strict gap above half, uniform in the manifold for each fixed $d\ge3$.
+
+\subsection{From component bounds to an average}
+Anantharaman and Nonnenmacher \cite{AN} obtained half-delocalization in constant negative curvature and discussed small quasimode errors. Rivi\`ere established the half bound for eigenfunctions on Anosov surfaces \cite{R1} and on nonpositively curved surfaces \cite{R2}. For bounds depending on logarithmic width see Eswarathasan \cite{E}. Theorem~\ref{th:half} requires a residual of smaller order than $h/L$.
+
+To see the issue for nonergodic limits, write $\mu=\int\nu\,d\mathcal D_\mu(\nu)$ for the flow-ergodic decomposition and put $q(\nu)=D_\nu-2h_\nu$. Earlier residual and spectral concentration estimates in the real and complex hyperbolic cases appear in Wu and Peng \cite{res}. In variable negative curvature, \cite[Theorem~A]{WP} gives
+$\operatorname*{ess\,inf}_{\mathcal D_\mu}q\le0$ under our residual hypothesis. This implies \eqref{eq:1} for an ergodic limit. Theorem~B of \cite{WP} also forces positive weight on $\{q<\kappa\}$ for every admissible $\kappa>0$. Indeed, projecting onto $[1-Ch/L,1+Ch/L]$ for fixed $C>0$ discards norm at most $L\|(H_h-1)u_h\|/(Ch)=o(1)$.
+
+The required conclusion is $\int q\,d\mathcal D_\mu\le0$. Even at constant expansion sum $D$, a mixture of one quarter Liouville probability and three quarters periodic-orbit probability has essential infimum $-D$ and mean $D/2$. This example only illustrates the distinction for invariant measures.
+
+\subsection{Outline of the proof}
+For a single itinerary, the product estimate of Wu and Peng \cite[Proposition~3.1, (3)]{WP} retains the expansion along each successive block for times up to $K L$, for every fixed $K$. At these times the matrix elements of different histories carry complex phases. There is no joint probability law to which one can directly apply entropy subadditivity. See also \cite[\S5.4]{N}.
+
+We keep the complex sum. For a nonnegative linear partition by fixed symbols $q_i$, give each letter a real score $c_i$ and form the $N$th power of
+\[
+ U(T)\sum_i e^{z c_i}Q(q_i).
+\]
+The imaginary axis gives a contraction up to a small error. On the line $\Re z=1$, we choose the scores to cancel the dispersion weights and leave summable probabilities. Interpolation at $s/N$ detects the derivative at zero. Each summand of that derivative has just one observation, so approximate invariance of the two exterior states suffices to recover the mean score. Sections~2--3 turn this observation into \eqref{eq:1}. Section~4 proves the precise form of the inherited estimate used here.
+
+Section~5 constructs the metrics in Theorem~\ref{th:dense}. A conformal perturbation increases expansion on a nearly maximizing closed orbit. As its support shrinks, a one-sided comparison of Jacobi index forms forces any competing measure with comparable expansion to concentrate on the orbit, where its entropy vanishes. Sections~6--7 explain why the argument for the half bound alone cannot establish strictness above half.
+
+\subsection{Semiclassical conventions}
+Write $U(t)=\exp(-it(H_h-1)/(2h))$, with flow $\Phi^t(x,\rho)=(g^{\rho t}x,\rho)$ on the annulus, $x\in X$, $\rho>0$ the covector length. For each fixed $K$ the spectral theorem gives
+\[
+ \sup_{|t|\le KL}\|(U(t)-I)u_h\|
+          \le KL\,\|(H_h-1)u_h\|/(2h)=o(1).
+\]
+Also $(1-\Psi(H_h))u_h=o(h/L)$ for any fixed smooth cutoff equal to one near 1. By a semiclassical limit we mean a subsequential limit of $\langle Q(a)u_h,u_h\rangle$ against every $a\in C_c^\infty(T^*M)$, with limit $\int_X a\,d\mu$. Spectral localization gives mass one on $X$ and the commutator identity gives invariance. Work along a sequence defining $\mu$. We use linear local Weyl quantization $Q$ on half-densities, patched with symmetric near-diagonal cutoffs, with real symbols giving self-adjoint operators. We use only fixed-symbol composition, sharp G{\aa}rding, functional calculus and local nondegenerate stationary phase, as in Zworski \cite[Chapters~3--4, 11 and 14]{Z}.
+
+\section{Interpolating ordered products}
+
+A four-dimensional example illustrates the problem with taking absolute values too soon.
+Let $R e_j=e_{j+1\bmod 4}$ for $j=0,1,2,3$, let $J$ be the all-ones matrix and set
+$V=J/2-R$. This orthogonal matrix fixes $u=(1,1,1,1)^{\mathsf T}/2$.
+For the coordinate projections $P_j$ we have
+\[
+ \langle VP_bVP_a u,u\rangle=\tfrac14 V_{ba}.
+\]
+The pairs $(a,b)=(0,1)$ and $(1,0)$ give $-1/8$ and $1/8$, respectively.
+The sixteen terms sum to one, but their absolute values sum to two. We will use the ordered sum itself on one boundary of a strip and estimate individual words on the other.
+
+
+Fix an integer $T\ge1$, a finite alphabet and smooth compactly supported symbols $q_i\ge0$ in a positive annulus, with $\sum_i q_i=\chi(\rho^2)$, $0\le\chi\le1$, $\chi=1$ near 1. Write $Q_i=Q(q_i)$ and $U=U(T)$. Take a smooth cutoff $0\le\Psi\le1$ equal to one near 1 with support in the interior of $\{\chi=1\}$, and put $P=\Psi(H_h)$.
+
+Suppose there are fixed weights $w_i>0$ such that for each fixed $K>0$, $NT\le KL$, every list $i_1,\ldots,i_N$, and any prescribed $p>0$,
+\begin{equation}\label{eq:4}
+ \|(UQ_{i_N})\cdots(UQ_{i_1})P\|
+ \le C(1+L)^A h^{-\gamma}\prod_{j=1}^N w_{i_j}+ C_p h^p.
+\end{equation}
+Here $\gamma\ge0$ is independent of $K$ and $p$. The other constants and degree can depend on the fixed family, $K$ and $p$, uniformly in the list and its length. In fact only $N=\lfloor KL/T\rfloor$ will be used.
+
+\begin{lemma}[Mean score]\label{score} For real $c_i$ with $\sum_i e^{c_i} w_i\le1$,
+\begin{equation}\label{eq:5}
+ \sum_i c_i\int_X q_i\,d\mu\le0.
+\end{equation}
+
+\end{lemma}
+\begin{proof} With $N=\lfloor KL/T\rfloor$, set
+\[
+ S(z)=U\sum_i e^{z c_i} Q_i,\qquad
+ F_h(z)=\langle S(z)^N P u_h,u_h\rangle .
+\]
+We take the inner product linear in the first slot. Thus $F_h$ is an entire function bounded on the closed strip $0\le\Re z\le1$ for each fixed $h$. All estimates on a boundary line are uniform over its imaginary coordinate $y$.
+
+On the first line $|\sum e^{iy c_i}q_i|\le\sum q_i\le1$. Its fixed-order symbol seminorms are uniformly bounded since the phases are scalars. Composition with the adjoint and sharp G{\aa}rding give $\|S(iy)\|\le1+Ch$, hence
+\begin{equation}\label{eq:6}
+ |F_h(iy)|\le (1+Ch)^N=1+o(1).
+\end{equation}
+On the opposite line, expansion in ordered products and \eqref{eq:4} give
+\begin{equation}\label{eq:7}
+ \begin{aligned}
+ |F_h(1+iy)|
+ &\le C(1+L)^A h^{-\gamma}\left(\sum_i e^{c_i} w_i\right)^N
+       + C_p h^p\left(\sum_i e^{c_i}\right)^N\\
+ &\le C(1+L)^A h^{-\gamma}+o(1).
+ \end{aligned}
+\end{equation}
+For example take $p>1+(K/T)\max(0,\log\sum_i e^{c_i})$. This is where arbitrary prescribed remainder orders matter. There is just \emph{one} polynomial prefactor for the whole word.
+
+Apply the Hadamard three-lines theorem for each $h$ at $z=s/N$, $0<s\le1$ fixed. Since $L/N\to T/K$, \eqref{eq:6}--\eqref{eq:7} imply
+\begin{equation}\label{eq:8}
+ \limsup_{h\to0}|F_h(s/N)|\le e^{s\gamma T/K}.
+\end{equation}
+This is scalar interpolation. The power $N$ was taken before applying the theorem.
+
+To evaluate the left side near zero let $S_0=S(0)$, $Q_c=\sum_i c_i Q_i$. We have $S_0=U\chi(H_h)+O(h)$ by linearity and functional calculus. Thus uniformly for $j\le N$,
+\[
+ S_0^j P u_h=u_h+o(1),\qquad (S_0^*)^j u_h=u_h+o(1).
+\]
+Indeed each power differs from the corresponding power of the commuting spectral factors by $O(Nh(1+Ch)^N)$ in norm. Their cutoff powers are identically one on a fixed neighborhood of 1. The phase error is bounded by the quasimode estimate of Section~1. In particular $F_h(0)\to1$ and
+\begin{equation}\label{eq:9}
+ \frac{F'_h(0)}{N}
+   =\frac1N\sum_{j=0}^{N-1}
+       \langle U Q_c S_0^j P u_h,(S_0^*)^{N-1-j}u_h\rangle
+   \longrightarrow \sum_i c_i\int_X q_i\,d\mu=:a .
+\end{equation}
+The fixed unitary next to $Q_c$ may be moved to the second slot by adjunction. No estimate on the propagation of $Q_c u_h$ is required.
+
+For $0\le t\le1/N$, $\|S(t)\|\le1+Ch+C't$ and the first two derivatives are bounded by a fixed constant. In the second derivative of the power there are $N$ single and $N(N-1)$ double insertions. Hence $\sup_{0\le t\le1/N}|F''_h(t)|\le C''N^2$ for small $h$ at fixed data. Taylor's formula and the real part now give
+\[
+ 1+sa-C''s^2 \ \le\ \liminf_{h\to0}|F_h(s/N)|
+                                    \ \le\ e^{s\gamma T/K}.
+\]
+First send $s\downarrow0$ to get $a\le\gamma T/K$. The left side $a$ depends only on the fixed scores, symbols and measure. Use arbitrarily large \emph{fixed} $K$ to conclude $a\le0$.
+\end{proof}
+
+There are two separate limits in this use of analyticity. At fixed $s>0$ the full $o(1)$ in \eqref{eq:6} and the quasimode errors vanish before division by $s$. At fixed $K$ the term $\log C+A\log(1+L)$ from \eqref{eq:7}, divided by $N$, vanishes regardless of the dependence of $C,A$ on $K$. The proof would not permit replacing the residual by a fixed positive multiple of $h/L$.
+
+The lemma also gives $\sum_i\alpha_i(-\log\alpha_i)\ge\sum_i\alpha_i(-\log w_i)$ for $\alpha_i=\int q_i\,d\mu$, by taking $c_i=\log p_i-\log w_i$ and then $p_i\to\alpha_i$ through strictly positive probability vectors. We will choose the prices $p_i$ directly to control smoothing errors.
+
+\section{Entropy of finite orbit names}
+
+Identify unit covectors with unit vectors. Let $U^u$ be the positive unstable Riccati operator in perpendicular base coordinates. Define
+\[
+ j_t(x)=\int_0^t \operatorname{tr}U^u(g^s x)\,ds .
+\]
+The transverse Jacobi matrix with initial derivative $U^u$ satisfies $A'=U^u A$, in parallel frames. This gives the log determinant $j_t$ on the projection of $E^u$ to the base. The projection is an isomorphism, hence $\int j_T\,d\mu=T D_\mu$ by the volume convention and invariance. Section~4.1 derives continuity of $U^u$ by approximation with sphere shapes.
+
+Fix $r_0$ less than one twentieth of the injectivity radius. A letter of duration $T$ is supported in a tube if there is a reference unit geodesic such that for every $0\le s\le T$ the base points of $\Phi^s(\operatorname{supp}q_i)$ lie in the ball of radius $r_0$ about the reference position at $s$. For each letter set
+\begin{equation}\label{eq:10}
+ J_i=\inf_{(x,\rho)\in\operatorname{supp}q_i} j_{\rho T}(x),
+                   \qquad  w_i=\exp(-J_i/2).
+\end{equation}
+For such letters \eqref{eq:4} holds with $\gamma=d/2$ by Section~4. This power, even without the sharper radial estimate $\gamma=n/2$, suffices in \eqref{eq:8}.
+
+\begin{proof}[Proof of Theorem~\ref{th:half} assuming the dispersion estimate]
+We assign probabilities to the letters so that the mean logarithmic cost is bounded by the entropy up to a small error. At the same time the mean of $J_i$ will approximate $T D_\mu$ from below. Fix $\eta>0$. Choose a finite small Borel partition $\mathcal A$ of $X$ with $\mu$-null boundaries. For points in the same atom require the base distance throughout $[0,1]$ to be less than $r_0/4$ and the oscillation of $j_1$ to be less than $\eta$. This is possible by continuity. Use the names of $\mathcal A$ for $g^1$ at times $0,\ldots,T-1$. For all sufficiently large integers $T$,
+\[
+ -\sum_{C}\mu(C)\log\mu(C)\le T(h_\mu+\eta),
+\]
+by the definition of partition entropy and its bound by metric entropy. On any name, the oscillation of $j_T$ is at most $T\eta$ by additivity, and the base tube condition holds with slack.
+
+Give each positive-mass name price $p_C=\mu(C)/2$. Add a finite open cover of $X$ so fine that for each member $V$ and $0\le j<T$, the same two bounds hold on $g^j\overline V$. Such a cover exists by continuity at fixed $T$. For $a$ additional sets give each price $1/(2a)$. Take disjoint compact cores of the name interiors of joint mass at least $1-\zeta$. This is possible because all name boundaries have measure zero. Choose $\zeta$ after fixing the prices so that $\zeta\max_i(-\log p_i)\le T\eta$. Remove the union of the cores from the additional open sets. Together with the positive name interiors they still cover $X$.
+
+Take a smooth nonnegative partition of unity on $X$ subordinate to these opens. On each core the corresponding name function equals one. Extend each function independently of radius and multiply by a common $\chi(\rho^2)$ as in Section~2. Take the annulus sufficiently narrow, at this fixed $T$, for the tubes to hold on the supports and for $|j_{\rho T}(x)-j_T(x)|\le T\eta$. Omit empty letters with their prices, allowing $\sum p_i\le1$. For $\alpha_i=\int q_i\,d\mu$ we obtain
+\begin{equation}\label{eq:11}
+ \begin{aligned}
+ \sum_i\alpha_i(-\log p_i)&\le T(h_\mu+\eta)+\log2+T\eta,\\
+ \sum_i\alpha_i J_i&\ge T D_\mu-2T\eta .
+ \end{aligned}
+\end{equation}
+For the first line charge each core its full name mass times its price in logarithmic units, and the complement its maximum cost. For the second line compare the infimum to each point where the letter is positive on $X$.
+
+Set $c_i=J_i/2+\log p_i$, so $e^{c_i}w_i=p_i$. Lemma~\ref{score} yields
+\[
+ \tfrac12\sum_i\alpha_iJ_i\le\sum_i\alpha_i(-\log p_i).
+\]
+Consequently $D_\mu/2\le h_\mu+3\eta+(\log2)/T$. For each $\eta$ let $T\to\infty$, then let $\eta\downarrow0$. All data of the alphabet are fixed before using Section~2. No alphabet-size bound uniform in $T$ is necessary.
+\end{proof}
+
+\section{Dispersion along one itinerary}
+
+\begin{proposition}\label{prop:word}
+For the fixed tube symbols of Section~3, estimate \eqref{eq:4} holds with the weights \eqref{eq:10} and $\gamma=d/2$, for every fixed $K>0$ and every prescribed remainder order $p>0$.
+\end{proposition}
+
+A uniform lower bound on volume growth would lose the dependence on the individual letters. A restriction on $K$ or a constant loss at every step would leave an error in the mean score. The argument follows Wu and Peng \cite[Proposition~3.1]{WP} up to the final radial orthogonality step, which we can omit. We require a single right cutoff $P$ as in \eqref{eq:4}. All geometric constants below can depend on the fixed metric, the annulus, $T$ and the finite smooth family.
+
+\paragraph{Comparison of determinant conventions.} The cited proposition has prefactor $h^{-n/2}$ and uses Sasaki volume on the unstable graph. In our notation its log determinant is $j_t(x)+b_1(g^t x)-b_1(x)$, where
+$b_1(x)=\frac12\log\det(I+(U^u(x))^2)$.
+This follows by measuring the graph of the Jacobi data in horizontal and vertical coordinates. One can also use the cited estimate directly by defining the scores with the infimum of that log determinant, losing at most $\operatorname{osc} b_1$ per block in \eqref{eq:11}. The additional error in the entropy lower bound is then at most $(\operatorname{osc} b_1)/(2T)$ and tends to zero. A narrower annulus, if needed for a fixed $K$, leaves the partition on $X$ unchanged and can only increase the infima. The argument below keeps the base-coordinate weights in \eqref{eq:10} without that loss.
+
+\subsection{Expanding spherical waves}
+
+Work in the simply connected cover, with $-b_0^2\le K_g\le-a_0^2<0$. There is no cut locus there. Use distance $R_z(p)=\operatorname{dist}(z,p)$, the outward unit field $Y=\nabla R_z$ and its sphere shape $S$ on $Y^\perp$. We keep a fixed positive distance from the pole. In parallel frames
+\[
+ \nabla_Y S+S^2+\mathcal R_Y=0,\qquad
+    a_0 I\le S\le b_0\coth(b_0R_z) I,\qquad
+    a_0 I\le U^u\le b_0 I .
+\]
+Here $\mathcal R_Y v=R(v,Y)Y$. These are the Jacobi equation and Hessian comparison, with the unstable tensor obtained by sending the center back along the ray. Two positive solutions above the lower bound have difference $Z$ satisfying $\nabla_Y Z=-S_1Z-ZS_2$. Thus the norm of the difference decreases by a factor at most $e^{-2a_0 s}$ in distance $s$, by the two evolution matrices. Starting a fixed distance from the nearer center gives uniform convergence of the finite sphere tensors, hence continuity of $U^u$. The graph of the limit consists of Jacobi data exponentially contracting backwards, which identifies the unstable bundle.
+
+For clarity, positive spatial derivatives of $R_z$ of each fixed order are uniformly bounded away from the pole. One proof is to differentiate the Riccati equation transversely with the connection projected to $Y^\perp$. For the $k$th derivative tensor of $S$, use radially parallel orthonormal vectors in its $k+2$ slots. The terms containing the top derivative are minus $S$ acting on each slot. The two matrix slots come from $S^2$ and the derivative slots from $[Y,e]=-Se$ along the ray for a radially parallel field $e$. Commutators of projected connections use projected ambient curvature and quadratic expressions in $\nabla Y$, differentiated at most $k-1$ times. Derivatives of $\mathcal R_Y$ through order $k$ use ambient curvature derivatives and derivatives of $S$ through order $k-1$. The remaining terms are bounded by induction since the cover has bounded geometry. In tensor norm the damping is at least $(k+2)a_0$. Starting at a fixed small radius, where bounds follow by compactness on the quotient, gives the asserted bounds. Radial slots follow from the Riccati equation and $\nabla_Y Y=0$.
+
+Let $F_s$ denote distance-$s$ outward motion on rays from this pole. The inverse map along surviving rays has derivative of norm at most one, by convexity in the transverse directions and unit radial speed. Its derivatives of fixed higher orders are bounded by polynomials in $1+s$. Indeed compose inverse steps of length at most one, whose derivatives are uniformly bounded on the relevant region. In each chain rule the top derivative is multiplied by a contraction and the other terms are controlled inductively by sums of polynomials. Use covariant derivatives to avoid coordinate constants in the leading term. All inverse rays used here have a margin from the pole at their initial points.
+
+The inverse square root of the forward base Jacobian, expressed at the output, is
+\[
+ W_s(p)=\exp\left(-\tfrac12\int_0^s(\Delta R_z)(F_{-v}p)\,dv\right).
+\]
+The preceding bounds on the inverse flow give polynomial bounds for every fixed positive derivative of $\log W_s$, hence for derivatives of $W_s$ divided by $W_s$. For the incoming unit ray $x$ one has
+\begin{equation}\label{eq:12}
+ W_s(F_s p_{\rm in})\le C\exp(-j_s(x)/2).
+\end{equation}
+Indeed take $S_1=S$, $S_2=U^u$ above. The integral of their trace difference is uniformly bounded over the entire ray. This comparison costs one constant for the entire length.
+
+\subsection{Representing the input}
+
+Microlocally represent $P$ as a finite sum of transforms followed on the input side by uniformly bounded operators, up to a remainder of arbitrarily high order. In lifted input patches use
+\[
+ \mathcal T f(p)=(2\pi h)^{-d/2}
+   \int e^{i\rho R_{z(y)}(p)/h} c(p,y,\rho) f(y,\rho)\,dy\,d\rho ,
+\]
+where $z(y)$ ranges over a small transverse $n$-disk a fixed distance behind the input patch, $\rho$ stays in a compact positive interval, and $c$ is smooth and compactly supported. At each reference covector choose the disk perpendicular to its geodesic. The map $(y,\rho)\mapsto\rho\,d_p R_{z(y)}$ has nonsingular derivative by geodesic polar coordinates and transversality. On smaller patches the kernel of $\mathcal T\mathcal T^*$ is an ordinary pseudodifferential kernel by changing variables to the averaged gradient of the phase on the segment between the two spatial coordinates. Its principal symbol is positive where the corresponding amplitude is nonzero. This proves boundedness of $\mathcal T$ and ellipticity of a finite sum of these products on the microsupport of $P$. A right parametrix for the sum there, composed with $P$, proves the asserted representation with coefficient maps $\mathcal T^*$ times that parametrix and $P$. Work in injective patches and absorb fixed smooth density factors in the amplitude.
+
+\subsection{Following a word}
+
+For fixed $(y,\rho)$ omit the normalization of $\mathcal T$ initially. At time $t$ the phase
+\[
+ \rho R_{z(y)}(p)-t(\rho^2-1)/2
+\]
+solves the Hamilton--Jacobi equation. The leading transport on functions, using the Riemannian density for norms, is pullback by $F_{-\rho t}$ times $W_{\rho t}$. We need uniform control of the number of lifts and of the amplitudes.
+
+\paragraph{Uniqueness of the lift.} At a letter the stationary phase coefficients are supported where the ray covector belongs to the closed symbol support. It travels through the corresponding base tube for the next interval of length $T$. Choose the initial patch sufficiently small. With a lift already selected, at most one lift of the next starting ball can meet the current final ball, since two different lifts of a center are separated by at least twice the injectivity radius. Continuity fixes the lift through that tube. If no lift meets, the corresponding coefficients vanish. This argument applies to every coefficient, including differentiated cutoffs. They extend by zero inside slightly larger injective balls. We use local pseudodifferential kernels cut off near the diagonal, with off-diagonal errors of arbitrary order in $h$. Thus there is no growth in the number of lifts per chosen input patch and word.
+
+\paragraph{Transport along the ray.} At a letter time, stationary phase gives the leading multiplier $q_i(p,d_p S_t)$ for the phase $S_t$ above. Its modulus is at most one. In local coordinates the phase in the position and momentum integration variables $(y,\xi)$ is $(p-y)\cdot\xi+S_t(y)-S_t(p)$. Its unique stationary point is $(p,dS_t(p))$, with Hessian
+\[
+ \begin{pmatrix} S_t''(p)&-I\\-I&0\end{pmatrix}.
+\]
+The absolute determinant is one and the signature is zero, so there is no scalar loss in the leading multiplier. The correction of order $\ell$ acts by a differential operator of order at most $2\ell$ on the incoming amplitude, with bounded smooth coefficients supported over the letter support. Between letter times the coefficient at order $\ell$ is the transported incoming coefficient plus the time integral of the transport of $i\Delta_g/2$ applied to the coefficient at order $\ell-1$. This follows by substitution in the Schr\"odinger equation, with the coefficient at order $-1$ set to zero. Spatial derivatives of the phase needed in these operations are bounded by Section~4.1. The time-dependent constant in the phase has no effect.
+
+For a term of total order $\ell$ there are at most $\ell$ positive-order operations. Between successive such operations let $v$ be the incoming amplitude at time $s$ and let $\mathcal J$ index the leading cutoffs in the chain up to time $t$, applied at $t_j=(j-1)T$. With the oscillatory phase factored out, the leading chain at its output $p$ is
+\begin{equation*}\label{chain}
+ \begin{aligned}
+ (\mathcal L_{s,t}v)(p)
+   &=W_{\rho(t-s)}(p)\,v(F_{-\rho(t-s)}p)
+       \prod_{j\in\mathcal J}q_{i_j}(p_j,\rho\,dR_z(p_j)),\\
+ p_j&=F_{-\rho(t-t_j)}p .
+ \end{aligned}\tag{12a}
+\end{equation*}
+This identity follows by composing the ray maps and adding the integrals defining $\log W$. Undifferentiated letters in \eqref{chain} have modulus at most one. In a fixed spatial seminorm only boundedly many letters are differentiated. The product rule, Section~4.1 and the bounds on derivatives of weights relative to the weights cost a polynomial in $1+NT$ at fixed order. There are polynomially many choices of positions of the added orders and the time integrations cost at most another polynomial. Every surviving term, including all portions of a differentiated term, uses the same backward ray. We multiply the transport weights on that ray \emph{before taking any supremum}. At an intermediate time $u$ the identity
+\[
+ W_{\rho(t-u)}(p)\,W_{\rho(u-s)}(F_{-\rho(t-u)}p)=W_{\rho(t-s)}(p)
+\]
+combines the two weights. The relative derivative bounds preserve this estimate across a positive-order operation. There are at most $\ell+1$ leading chains, so \eqref{eq:12} and \eqref{eq:10} give
+\[
+ W_{\rho NT}(p_{\rm out})\le
+                 C\exp(-j_{\rho NT}(x_{\rm in})/2)
+                 \le C\prod_{j=1}^N w_{i_j}.
+\]
+The second inequality uses the cocycle on consecutive intervals of length $\rho T$. This bounds all required final spatial seminorms of the coefficients by the displayed product times polynomials. Intermediate seminorms are bounded by polynomials even after dropping the gain.
+
+To see the remainder size, truncate after order $\ell$. Fixed-step stationary phase costs $O(h^{\ell+1}(1+NT)^{A_\ell})$ per cutoff, using finitely many of those seminorms. The equation error between cutoffs is $O(h^{\ell+2}(1+NT)^{A_\ell})$ before division by $h$ in Duhamel's formula. The supports have uniformly bounded volume. Exact later propagators are unitary and exact later letters have norm at most $1+Ch$. Summing errors over $N=O(L)$ steps and restoring the input normalization costs at most $C h^{\ell+1-d/2}(1+L)^{A'_\ell}$. Choose $\ell$ large enough for the requested $p$, and do the same for the initial parametrix. Cauchy--Schwarz in the bounded parameter domain of $(y,\rho)$ gives \eqref{eq:4} with $\gamma=d/2$. There is no differentiation of the input parameter function. This proves Proposition~\ref{prop:word} and completes the proof of Theorem~\ref{th:half}. \hfill$\square$
+
+\section{A locally uniform improvement over the AKN bound}
+
+A sufficient condition for a uniform strict AKN improvement on a fixed metric is
+\begin{equation}\label{eq:13}
+ D_\nu=nb\quad\Longrightarrow\quad h_\nu<nb/2
+            \qquad\text{for every invariant probability }\nu.
+\end{equation}
+The condition includes the case $\sup_\nu D_\nu<nb$. If there were a sequence of limits $\mu_j$ with AKN improvement tending to zero, \eqref{eq:2} would force $D_{\mu_j}\to nb$. Their entropies would tend to $nb/2$. Any subsequential weak limit $\nu$ would have $D_\nu=nb$ and $h_\nu\ge nb/2$, a contradiction. We use upper semicontinuity of entropy here. The limiting measure need only be invariant.
+
+The same contradiction works for a sequence of smooth metrics converging in $C^2$ at any metric satisfying \eqref{eq:13} where $b$ is continuous. For the symmetric metrics and the examples in Section~5.2, continuity at the central metric follows because a closed orbit realizes $b$. Indeed the finite-time suprema and subadditivity give upper semicontinuity. The orbit persists since its transverse return map is hyperbolic, and the logarithm of the spectral radius of that map divided by the period gives a continuous lower bound attaining $b$ at the central metric. For Corollary~\ref{th:rank} any closed orbit works, as the two Jacobi expansion rates are constant, with orthogonal holonomy preserving the fast space. Here \eqref{eq:13} holds vacuously.
+
+\subsection{Compactness used in the argument}
+
+Identify unit bundles radially. Finite-time flows and their first derivatives converge under $C^2$ convergence of metrics. Invariance passes to weak limits. The determinant integral is jointly continuous, since finite-radius sphere shapes converge by the Jacobi equation and converge uniformly to the unstable tensor as the radius tends to infinity by Section~4.1, with common curvature bounds.
+
+For the entropy assertion, one sufficiently fine finite partition with limiting probability zero on its boundaries computes time-one entropy for all the invariant measures in this convergent family. Indeed, closeness at all integer times ensures closeness at all times by a uniform derivative bound for one unit. The injectivity radius has a common positive lower bound. Synchronized lifts of the trajectories then remain a bounded distance apart for all time, since a uniquely close lift cannot change discontinuously. By negative curvature the two endpoints determine one oriented geodesic. The lifts differ by a bounded small time shift. Thus each two-sided name fiber lies in a short flow arc.
+
+To verify that a short arc costs zero relative entropy, approximate any other finite partition of $a$ atoms by disjoint compact cores inside the atoms, losing total probability $\zeta<1/2$. Within a name fiber subdivide the time shifts into a bounded number of pieces whose images at every integer time have diameter less than the minimum separation of distinct cores. Flow speeds are bounded. A measurable subdivision is obtained by intersecting the fiber with a sufficiently fine fixed partition into small phase balls, since two sufficiently small shifts in one such ball differ by a uniformly small amount by local flow boxes. Given the fiber and piece, at each time at most one core is possible. Record the bad times outside the cores and their labels. By the entropy chain rule and invariance, the conditional entropy of names of length $N$ given the full two-sided factor is at most the log of the piece count plus $N(H_2(\zeta)+\zeta\log a)$, where $H_2$ is binary entropy. Divide by $N$ and let $\zeta\downarrow0$. The entropy addition formula for the factor gives the assertion. Finally take the infimum over finite name lengths for the small partition. For each fixed length the name probabilities converge by the null-boundary choice and convergence of the maps. This proves joint upper semicontinuity at the limit.
+
+\subsection{A family arbitrarily close to any real hyperbolic metric}
+
+Start on a closed hyperbolic manifold of curvature $-1$ and take an embedded closed geodesic, for example a shortest one. In a small normal tube with parallel coordinates the metric is
+\[
+ du^2+\sinh^2 u\,g_{S^{d-2}}+\cosh^2 u\,ds^2
+\]
+up to the orthogonal holonomy in the angular variables. Here $s$ measures length along the axis in the original metric. Replace $\cosh u$ by $w(u)=\cosh u\,(1+\tau f(u))$ where
+\[
+ f(u)=-\int_u^\infty v e^{-v^2}\eta(v)\,dv .
+\]
+The smooth even cutoff $\eta$ takes values in $[0,1]$, is nonincreasing for $u\ge0$, equals one near zero and vanishes strictly inside the tube radius. The change is smooth at the axis, descends through the holonomy, and is zero near the tube boundary. Take $\tau>0$ small.
+
+The normal base of the warped product is hyperbolic. Planes containing the axial direction have curvature given by minus the corresponding eigenvalue of $\operatorname{Hess}w/w$ for principal directions, with eigenvalues
+\[
+ \frac{w''}w=1+\frac{\tau(f''+2\tanh u\, f')}{1+\tau f},
+ \qquad
+ \frac{w'\coth u}w=1+\frac{\tau\coth u\,f'}{1+\tau f}.
+\]
+The curvature operator has these negative eigenvalues on the mixed two-vectors and $-1$ on the base two-vectors. For $u>0$ the first numerator inside parentheses is at most $e^{-u^2}\eta(u)$, by $\tanh u\le u$ and $\eta'\le0$. The second is at most $(1+u^2)e^{-u^2}<1$, since $u\coth u\le1+u^2$ (differentiate $(1+u^2)\sinh u-u\cosh u$). At zero both numerators equal one. Thus the most negative curvature is
+\[
+ -b_*^2=-1-\tau/(1+\tau f(0)),
+\]
+attained only on the axis. For small $\tau$ all curvatures lie in $[-b_*^2,-a_*^2]$ with $a_*>b_*/2$. On the axis the transverse unit-speed Jacobi equation gives exponent $b_*$ in every direction. Riccati comparison gives $a_* I\le U^u\le b_* I$ everywhere. Hence $b=b_*$.
+
+For the upper bound on $b$ here use the unstable graph and the differential inequality for lengths of unstable Jacobi fields, together with the contracting stable and neutral flow directions. Along the axis the mixed sectional curvatures are all $-b_*^2$. The orthogonal normal holonomy does not affect the norm exponent or the modulus of the expanding eigenvalues of the return map.
+
+Off the axis, every eigenvalue of $U^u$ is strictly below $b_*$. Indeed if a parallel unit transverse vector has quadratic form $b_*$ at that time, it is then an eigenvector and its quadratic form would have a maximum. The Riccati equation gives a strictly negative derivative there since the corresponding curvature is strictly greater than $-b_*^2$. Hence $D_\nu=nb_*$ forces support over the axis by integration of $\operatorname{tr}U^u$. The only complete geodesics staying there are its two orientations, of entropy zero. This proves \eqref{eq:13}. The argument at the start of Section~5 gives a whole neighborhood with a common positive gain. Shrink it to keep variable curvature and any desired pinching achieved strictly at its center. As $\tau\downarrow0$ these central metrics converge smoothly to the original hyperbolic one. This proves the smooth approximation assertion of Theorem~\ref{th:dense}.
+
+\subsection{Density among negatively curved metrics}
+
+We now start from an arbitrary smooth strictly negatively curved metric $g$. Write
+\[
+ D_*(g)=\max_{\nu\ {\rm invariant}}D_\nu(g).
+\]
+This maximum exists by compactness. It suffices to find a nearby metric $\hat g$ and a closed geodesic $\gamma$ for it such that
+\begin{equation}\label{eq:14}
+ \sup\{D_\nu(\hat g):\nu\ {\rm invariant},\
+                  h_\nu(\hat g)\ge D_\nu(\hat g)/2\}
+              < D_{\gamma}(\hat g),
+\end{equation}
+where $D_{\gamma}$ is the determinant average on the orbit probability. Indeed the supremum on the left is upper semicontinuous in the $C^2$ topology by Section~5.1 and compactness. The right side varies continuously under continuation of the periodic orbit. Since $D_{\gamma}\le nb$, \eqref{eq:1}--\eqref{eq:2} give \eqref{eq:3} with a common positive gain on a neighborhood of $\hat g$. More explicitly, let $\Delta$ be the difference between the right and left sides of \eqref{eq:14}. The difference for the continued orbit remains greater than $\Delta/2$ nearby. For a limit $\mu$ satisfying \eqref{eq:1} we have $nb-D_\mu>\Delta/2$, so $\epsilon=\Delta/4$ works in \eqref{eq:3}. This argument requires no continuity of $b$ at $\hat g$.
+
+We will increase the transverse expansion along one nearly maximizing orbit while making the tube of curvature change arbitrarily thin. The metric will converge to the original one in $C^1$ as the tube shrinks. Its second derivatives remain uniformly close to those of the original metric but need not converge. The distinction is essential to the construction.
+
+\paragraph{Choice of orbit.} Fix curvature bounds $-B^2<K_g<-A^2<0$ with strict margins. Choose $\tau>0$ sufficiently small for the prescribed $C^2$ neighborhood and these same curvature bounds, as quantified below. Choose a primitive closed geodesic $\gamma$ of period $P_\gamma$ such that
+\[
+ D_\gamma(g)>D_*(g)-n\tau/(8B).
+\]
+This follows by periodic approximation of an ergodic maximizing measure and continuity of the unstable trace. See Coud\`ene and Schapira \cite[Proposition~2.4]{CS}. The invariant smooth volume makes the entire unit bundle nonwandering. Strict negative curvature excludes flat strips, and there are infinitely many periodic orbits.
+
+The base curve has finitely many self-intersections, all with nonparallel tangents between distinct branches. Equal tangents contradict primitivity by uniqueness. Opposite tangents would identify the same geodesic with its time reversal up to a shift, impossible at the midpoint. Thus coincidences away from the diagonal of the parameter circle are isolated, and local injectivity excludes accumulation at the diagonal. Take a smooth $0\le a(s)\le1$ vanishing near every crossing parameter, of mean at least $1/2$ on the orbit. Its support is covered by embedded arcs having disjoint small normal tubes after taking the gaps at crossings slightly smaller. More precisely one may first remove finitely many open parameter intervals around the crossings and one extra cut, then support $a$ in the interiors of the disjoint compact remaining arcs. Tubes over its support miss the rest of the geodesic outside these arcs.
+
+\paragraph{Deformation.} Take a smooth radial profile $\varphi(|v|)$ on Euclidean space, supported in $|v|<1$, equal to $|v|^2/2$ near zero, with Hessian bounded above by $I$. To construct it set
+\[
+ \varphi'(t)=t\eta(t/\delta)-c\,b_1(t),\quad
+ c=\int_0^\infty t\eta(t/\delta)\,dt,\qquad\varphi(0)=0 ,
+\]
+where $\eta$ decreases from 1 near 0 to 0 before 1, $b_1\ge0$ is smooth of integral 1 supported in $(1/2,3/4)$ and $\delta<1/3$ is small. Then $c=O(\delta^2)$, the integral of $\varphi'$ vanishes, and $\varphi''\le1$, $\varphi'(t)/t\le1$ by the disjoint supports and smallness of $c$.
+
+In Fermi coordinates $(s,v)$ on the arcs, with parallel orthonormal normal frames, put
+\begin{equation}\label{eq:15}
+ f_\rho=\tau\rho^2 a(s)\varphi(|v|/\rho),\qquad
+     g_\rho=e^{2f_\rho}g,
+\end{equation}
+extending by zero for $f_\rho$ outside the tubes. In Section~5.3 $\rho$ denotes tube radius. On the curve $f_\rho=df_\rho=0$ and its normal Hessian is $\tau a(s)I$. Hence the original geodesic, its speed, period and parallel transport there are unchanged. On the tubes, in orthonormal frames converging to the Fermi frames on the axis,
+\[
+ \nabla^2 f_\rho
+   =\tau a(s)\begin{pmatrix}0&0\\0&\operatorname{Hess}\varphi(v/\rho)\end{pmatrix}
+     +o_\rho(1),\qquad \|f_\rho\|_{C^1}\to0 .
+\]
+Here $\operatorname{Hess}\varphi$ denotes the Hessian of the radial function. Mixed derivatives cost $O_{\gamma,a}(\tau\rho)$, tangential second derivatives $O_{\gamma,a}(\tau\rho^2)$ in these coordinates. Connection errors tend to zero. Thus $\limsup_{\rho\downarrow0}\|g_\rho-g\|_{C^2}\le C_g\tau$ with $C_g$ independent of the orbit and $a$, using a fixed background norm and the fixed profile. This justifies choosing $\tau$ first and the radius last. All sufficiently thin tubes give the desired strict negative bounds.
+
+\paragraph{Gain on the chosen orbit.} In a $g$-orthonormal plane with basis $X,Y$, the new sectional curvature is
+\[
+ e^{-2f_\rho}\left(K_g(X,Y)-\nabla^2 f_\rho(X,X)-\nabla^2 f_\rho(Y,Y)
+             +df_\rho(X)^2+df_\rho(Y)^2-|\nabla f_\rho|^2\right).
+\]
+Thus along the chosen geodesic the matrix $C=-\mathcal R_{\dot\gamma}$ in the perpendicular Jacobi equation changes to $C+\tau a(s)I$, independently of $\rho$. Denote the old and new unstable shapes along it by $U_0,U_+$. Then $Z=U_+-U_0\succeq0$ in the order of quadratic forms. Indeed the finite-radius shape $S_R$ in parallel coordinates at time zero satisfies
+\begin{equation}\label{eq:16}
+ \langle S_R w,w\rangle=\min_{v(-R)=0,\ v(0)=w}\int_{-R}^0
+                    (|v'|^2+\langle C(t)v,v\rangle)\,dt,
+\end{equation}
+by the Jacobi equation and integration by parts. Increasing $C$ increases this minimum, and convergence to the unstable shape is uniform by Section~4.1. The difference equation is $Z'+U_+ Z+Z U_0=\tau a I$. The trace is periodic even with normal holonomy. Averaging over the orbit and using $U_+,U_0\preceq BI$ gives
+\[
+ \frac{n\tau}{2}\le n\tau\overline a
+  =\overline{\tr((U_++U_0)Z)}
+  \le 2B\,\overline{\tr Z}.
+\]
+The final inequality follows by taking the trace after conjugation by $Z^{1/2}$ and needs no commutation. Consequently
+\[
+ D_+:=D_\gamma(g_\rho)
+       \ge D_\gamma(g)+\frac{n\tau}{4B} > D_*(g).
+\]
+The reverse orbit has the same determinant average, by the reciprocal eigenvalue pairs of the symplectic return map and time reversal.
+
+\paragraph{Trajectories in the thin-tube limit.} On the common unit bundle let $\Gamma$ be the union of the two oriented periodic orbits. Let $u_\rho$ be the unstable trace for $g_\rho$, using radial identification of directions, $u_0$ that for $g$, and $u_+$ the modified unstable trace on $\Gamma$. For $x_\rho\to x$,
+\begin{equation}\label{eq:17}
+ \limsup_{\rho\downarrow0}u_\rho(x_\rho)\le
+   \begin{cases}
+           u_0(x),& x\notin\Gamma,\\
+           u_+(x),& x\in\Gamma .
+   \end{cases}
+\end{equation}
+To prove this, fix a finite past interval $[-R,0]$. Trajectories and parallel frames converge uniformly there by $C^1$ convergence of metrics, using the smooth limiting equation and convergent initial frames. If $x\notin\Gamma$, its geodesic meets the base curve only at isolated times, since a tangency would force coincidence. At every other time the curvature matrix along the convergent trajectory is eventually that of $g$ evaluated at the moving frame. The matrices thus converge in $L^1$ by the uniform curvature bound. For $x\in\Gamma$, let $s(t)$ be the parameter on the original orbit, traversed in the appropriate orientation, and write $A_+$ for the positive spectral part of a symmetric matrix $A$. In the convergent parallel frames we have the one-sided comparison
+\begin{equation*}\label{excess}
+ \lim_{\rho\downarrow0}
+ \left\|\big(C_\rho(t)-[C(t)+\tau a(s(t))I]\big)_+\right\|=0,
+ \qquad -R\le t\le0 .\tag{17a}
+\end{equation*} Indeed inside a tube its axial direction approaches the limiting tangent up to sign. The tangential Hessian tends to zero and the normal Hessian is bounded above by $\tau a(s(t)) I+o(1)$. Outside the tubes the unmodified matrix suffices. At crossings the deformation vanishes in a neighborhood. These statements apply in the converging perpendicular frames and the curvature formula above is uniform over unit perpendicular vectors.
+
+To see why this direction of comparison suffices, let $C_*$ denote $C$ off $\Gamma$ and $C+\tau a I$ on $\Gamma$, and let $v_w$ minimize \eqref{eq:16} for $C_*$. Write $S_{\rho,R}$ and $S_{*,R}$ for the finite shapes. Using $v_w$ as a competitor for the moving form gives
+\[
+ \langle(S_{\rho,R}-S_{*,R})w,w\rangle
+ \le\int_{-R}^0\|(C_\rho-C_*)_+(t)\|\,|v_w(t)|^2\,dt
+ \longrightarrow0 .
+\]
+Indeed the positive excess tends to zero almost everywhere by the preceding argument and \eqref{excess}, and is bounded by the curvature bounds. Take $w$ successively in an orthonormal basis. Sum and then let $R\to\infty$ using the uniform sphere approximation from the common curvature bounds. This proves \eqref{eq:17} without assuming convergence of the perturbed unstable bundles on the whole phase space.
+
+\paragraph{Entropy exclusion.} If \eqref{eq:14} fails along $\rho_j\downarrow0$, take invariant $\nu_j$ for $g_{\rho_j}$ with $h_{\nu_j}\ge D_{\nu_j}/2$ and $D_{\nu_j}\ge D_+-o(1)$. Pass to a weak limit $\nu$, invariant for $g$. Set $\theta=\nu(\Gamma)$. By \eqref{eq:17},
+\begin{equation}\label{eq:18}
+ D_+\le\limsup_j D_{\nu_j}(g_{\rho_j})
+           \le (1-\theta)D_*(g)+\theta D_+ .
+\end{equation}
+For the second inequality pass to a joint weak limit of $(x,u_{\rho_j}(x))$ under $\nu_j$ along the limsup subsequence. The trace lies in $[nA,nB]$ and every point of the joint support is a limit of graph points, so \eqref{eq:17} applies. Off $\Gamma$ the normalized restriction of $\nu$, if nonzero, is invariant for $g$. On $\Gamma$ it is a mixture of the orbit probabilities with modified averages $D_+$. This proves \eqref{eq:18}.
+
+Since $D_+>D_*(g)$, necessarily $\theta=1$. Thus $h_\nu=0$. Yet the entropy upper semicontinuity argument in Section~5.1 still applies here. It only uses finite-time convergence of the flows, a common modulus on one unit of time, bounded speeds, common negative curvature bounds and a uniform positive injectivity radius. The flows converge on fixed intervals by $C^1$ metric convergence, their vector fields have uniformly bounded first derivatives by the $C^2$ bound, and the systoles are bounded below by uniform metric equivalence. There are no conjugate points, so this gives the injectivity bound. Hence $0=h_\nu\ge\limsup h_{\nu_j}\ge D_+/2>0$, a contradiction.
+
+All sufficiently small radii therefore give \eqref{eq:14}. Taking the union of the neighborhoods so obtained proves $C^2$ openness and density of a family satisfying \eqref{eq:3} locally uniformly. These neighborhoods may be taken inside the variable-curvature metrics, since constant-curvature metrics cannot satisfy \eqref{eq:14} by the entropy of Liouville probability. Section 5.2 supplies the separate assertion about smooth approximation at a real hyperbolic metric. This proves Theorem~\ref{th:dense}. \hfill$\square$
+
+\section{The role of constant curvature}
+
+For real curvature $-1$ the instability is isotropic. At time $tL$ an initial transverse scale $h^t$ grows to order one in every direction. In the two-rate examples of Corollary~2 the corresponding initial scales at time $tL/2$ are $h^{t/2}$ and $h^t$. Replacing every exponent by the fastest one loses precisely the information visible in \eqref{eq:2}.
+
+The strict real hyperbolic estimate of Peng and Wu \cite{PW} uses the round visual boundary. In stereographic coordinates the relevant phase, up to separate terms and a scalar factor, is $\Phi(x,y)=\log|x-y|$. With $e=(x-y)/|x-y|$ its mixed Hessian is
+\[
+ H(x,y)=\partial_y\nabla_x\Phi(x,y)
+       =-|x-y|^{-2}(I-2ee^{\mathsf T}).
+\]
+The quotients $H(x,y_1)^{-1}H(x,y_2)$ are scalar multiples of products of reflections. In particular the action on the orthogonal complement of the two reflection normals is scalar. This structure enters the cancellation argument of \cite{PW}. Local invertibility alone gives no such variation with $y$. For the bilinear phase $x\cdot y$ every quotient is the identity, and the phase vanishes on a product of orthogonal subspaces.
+
+The dispersion argument in Section~4 uses only distance phases with a fixed pole on each lifted patch. It controls magnitudes along individual rays. The next example shows that even retaining the full product of the magnitudes for all lengths leaves room for equality.
+
+\newpage
+\section{Equality in a symbolic model}
+
+The following quantized symbolic map realizes equality in the abstract hypotheses of Sections~2--3. It makes no assertion about realization on a Riemannian manifold. We use the four-symbol example of Anantharaman and Nonnenmacher \cite[\S4, (4.2)--(4.5)]{W} and check the full ordered-word hypothesis as well.
+
+Let $\mathcal H_k=(\mathbb C^4)^{\otimes k}$, $h_k=4^{-k}$, and let $F_{jl}=i^{jl}/2$, $0\le j,l<4$. Shift the first tensor factor to the last position after applying $F$, calling this unitary $V$. Let $P_a$ project the first digit onto $a$. For an arbitrary list of $N$ digits,
+\begin{equation}\label{eq:19}
+ \|(VP_{a_N})\cdots(VP_{a_1})\|
+           =2^{-(N-k)_+}\le h_k^{-1/2}2^{-N}.
+\end{equation}
+The first visit to each tensor factor has norm one. Each revisit inserts one matrix entry of modulus $1/2$ between two rank-one projectors. This proves \eqref{eq:19} by tensor multiplication, at arbitrarily large multiples of $\log(1/h_k)$. For any fixed block duration $T\le k$ the $T$-digit cylinder projectors are a linear partition and advancing by $V^T$ after a cylinder projection equals the product of the $T$ successive observed steps. Thus the argument also holds for block alphabets with $J_i=T\log4$, $w_i=2^{-T}$ and $P=I$. The imaginary-axis estimate is exact since the projectors are orthogonal.
+
+Now $v=(1,0,1,0)^{\mathsf T}/\sqrt2$ satisfies $Fv=v$. The invariant vector $v^{\otimes k}$ gives every fixed cylinder the probabilities of the fair Bernoulli law on digits 0 and 2 as soon as $k\ge T$. The entropy rate is $\log2$, exactly half of $\log4$. For unequal rates take a tensor product of $m$ copies shifting one digit per step and $r$ copies shifting two. At a fixed block length $T$ use $T$ and $2T$ digits respectively, with $k\ge2T$. The word bound then has prefactor $h_k^{-(m+r)/2}$ and factor $2^{-(m+2r)NT}$ for $N$ blocks. The entropy is $(m+2r)\log2$, exactly half of $(m+2r)\log4$. The rates have the same ratio as in Corollary~\ref{th:rank}.
+
+Consequently an improvement of \eqref{eq:1} by a positive constant requires information beyond contraction on the first line, absolute one-word dispersion on the second, and the entropy of fixed names, even with two distinct rates. One precise sufficient input would be an additional uniform factor $e^{-\epsilon NT}$ for the \emph{sum} in \eqref{eq:7} at the entropy-adapted prices, uniform in the imaginary part on that boundary and for arbitrarily large fixed $K$. Interpolation would subtract $\epsilon T$ in \eqref{eq:5} before dividing by $T$. The estimates above give no such cancellation.
+
+
+\paragraph{Scope of the computations.}
+The companion script checks finite examples of the insertion identity, the entropy costs, the curvature inequalities and a discrete index form. It also computes the ordered Walsh products for registers of one through three digits and words of length at most six. The interpolation, long-time dispersion, entropy limits and metric deformation are proved analytically.
+
+\section*{Acknowledgments}
+The authors gratefully acknowledge the assistance of AI tools (Antigravity and Codex) in proof exploration, mathematical verification, and manuscript preparation. All mathematical statements, proofs, and conclusions have been independently verified by the authors, who take full responsibility for the content of this work.
+
+\clearpage
+\begingroup
+\begin{thebibliography}{WP2}
+\raggedright
+\setlength{\itemsep}{6pt}
+\bibitem[AKN]{AKN}
+N.~Anantharaman, H.~Koch and S.~Nonnenmacher,
+\doi{10.1007/978-90-481-2810-5_1}{Entropy of eigenfunctions},
+in \emph{New Trends in Mathematical Physics}, V.~Sidoravicius (ed.), Springer, Dordrecht, 2009, 1--22.
+\href{https://arxiv.org/abs/0704.1564}{arXiv:0704.1564}.
+
+\bibitem[AN1]{W}
+N.~Anantharaman and S.~Nonnenmacher,
+\doi{10.1007/s00023-006-0299-z}{Entropy of semiclassical measures of the Walsh-quantized baker's map},
+\emph{Ann. Henri Poincar\'e} \textbf{8} (2007), no.~1, 37--74.
+
+\bibitem[AN2]{AN}
+N.~Anantharaman and S.~Nonnenmacher,
+\doi{10.5802/aif.2340}{Half-delocalization of eigenfunctions for the Laplacian on an Anosov manifold},
+\emph{Ann. Inst. Fourier (Grenoble)} \textbf{57} (2007), no.~7, 2465--2523.
+
+\bibitem[AS]{AS}
+N.~Anantharaman and L.~Silberman,
+\doi{10.1007/s11856-012-0133-x}{A Haar component for quantum limits on locally symmetric spaces},
+\emph{Israel J. Math.} \textbf{195} (2013), no.~1, 393--447. \href{https://arxiv.org/abs/1009.4927}{arXiv:1009.4927}.
+
+\bibitem[CS]{CS}
+Y.~Coud\`ene and B.~Schapira,
+\doi{10.5802/jep.14}{Generic measures for geodesic flows on nonpositively curved manifolds},
+\emph{J. \'{E}c. polytech. Math.} \textbf{1} (2014), 387--408. \href{https://arxiv.org/abs/1401.5282}{arXiv:1401.5282}.
+
+\bibitem[E]{E}
+S.~Eswarathasan, \doi{10.1007/s00220-025-05467-3}{Entropy of logarithmic modes},
+\emph{Comm. Math. Phys.} \textbf{406} (2025), no.~12, Paper No.~294.
+
+\bibitem[N]{N}
+S.~Nonnenmacher, \href{https://arxiv.org/abs/2606.12098}{Quantum ergodicity and semiclassical measures: mathematical results},
+arXiv:2606.12098 (2026).
+
+\bibitem[PW]{PW}
+Q.~Peng and P.~Wu, \emph{A uniform gap above half entropy for quantum limits on closed hyperbolic manifolds}, Zenodo, December 27, 2026, \doi{10.5281/zenodo.25677509}{doi:10.5281/zenodo.25677509}.
+
+\bibitem[R1]{R1}
+G.~Rivi\`ere, \doi{10.1215/00127094-2010-056}{Entropy of semiclassical measures in dimension 2},
+\emph{Duke Math. J.} \textbf{155} (2010), no.~2, 271--335.
+
+\bibitem[R2]{R2}
+G.~Rivi\`ere, \doi{10.1007/s00023-010-0055-2}{Entropy of semiclassical measures for nonpositively curved surfaces},
+\emph{Ann. Henri Poincar\'e} \textbf{11} (2010), no.~6, 1085--1116.
+
+\bibitem[WP1]{res}
+P.~Wu and Q.~Peng, \emph{Sharp logarithmic residuals and spectral-window exclusion for zero-entropy quantum limits on hyperbolic manifolds}, Zenodo, December 27, 2026, \doi{10.5281/zenodo.25673162}{doi:10.5281/zenodo.25673162}.
+
+\bibitem[WP2]{WP}
+P.~Wu and Q.~Peng, \emph{Logarithmic quasimodes and zero-entropy limits in negative curvature}, Zenodo, December 27, 2026, \doi{10.5281/zenodo.25673796}{doi:10.5281/zenodo.25673796}.
+
+\bibitem[Z]{Z}
+M.~Zworski, \doi{10.1090/gsm/138}{\emph{Semiclassical Analysis}},
+Graduate Studies in Mathematics \textbf{138}, American Mathematical Society, Providence, RI, 2012.
+\end{thebibliography}
+\endgroup
+\end{document}
