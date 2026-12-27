@@ -1,5 +1,3 @@
-Archive: https://doi.org/10.5281/zenodo.25679154 (Concept DOI: https://doi.org/10.5281/zenodo.25679153)
-
 # The half-Ruelle entropy bound for quantum limits in variable negative curvature
 
 Qian Peng and Peiwei Wu  
@@ -55,6 +53,6 @@ The bibliography is in the source. The Python program is self-contained. It runs
 
 These diagnostics do not certify the entropy theorems, the analytic dispersion estimate or the limiting metric argument. The proofs are analytic.
 
-## Lean 4 formalization (`v1.0.1`)
+## Lean 4 Stage-1 formalization archive (`v1.0.2`)
 
-The companion Lean 4 archive (`lean4_L272_v101.tar.gz`, attached to release `v1.0.1` and archived on Zenodo, with core sources also in `lean4/`) formalizes the fixed-operator Hilbert-space interpolation, ordered-history score, and Kolmogorov–Sinai entropy transfer mechanism together with explicit converse examples (`50,064` declarations checked in `nanoda_bin`, `0` errors, standard axioms only). As documented in `lean4/SCOPE.md`, the geometric flow construction, microlocal dispersion estimates, metric deformation, and full Theorems 1 and 3 remain analytic.
+The archive `half-ruelle-entropy-lean4-v102.tar.gz` accompanies this release (replacing the earlier verification archive) with a clean Stage-1 Lean 4 formalization of the finite-dimensional entropy, operator-insertion, and symbolic-model algebraic core (independently checked under `lake --wfail build`, `lean4checker`, and `nanoda_bin` using only standard axioms `propext`, `Classical.choice`, `Quot.sound`; semiclassical and differential-geometric arguments remain in the manuscript). Full scope boundaries are documented in `LEAN_BUNDLE/SCOPE.md`.
