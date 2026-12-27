@@ -1,0 +1,107 @@
+{
+  "Ruelle.lean": {
+    "warningAsError": true,
+    "relaxedAutoImplicit": false,
+    "autoImplicit": false
+  },
+  "Ruelle/Dispersion.lean": {
+    "warningAsError": true,
+    "relaxedAutoImplicit": false,
+    "autoImplicit": false
+  },
+  "Ruelle/EndToEnd.lean": {
+    "warningAsError": true,
+    "relaxedAutoImplicit": false,
+    "autoImplicit": false
+  },
+  "Ruelle/Entropy.lean": {
+    "warningAsError": true,
+    "relaxedAutoImplicit": false,
+    "autoImplicit": false
+  },
+  "Ruelle/Example.lean": {
+    "warningAsError": true,
+    "relaxedAutoImplicit": false,
+    "autoImplicit": false
+  },
+  "Ruelle/Exterior.lean": {
+    "warningAsError": true,
+    "relaxedAutoImplicit": false,
+    "autoImplicit": false
+  },
+  "Ruelle/Finite.lean": {
+    "warningAsError": true,
+    "relaxedAutoImplicit": false,
+    "autoImplicit": false
+  },
+  "Ruelle/Geometry.lean": {
+    "warningAsError": true,
+    "relaxedAutoImplicit": false,
+    "autoImplicit": false
+  },
+  "Ruelle/Hilbert.lean": {
+    "warningAsError": true,
+    "relaxedAutoImplicit": false,
+    "autoImplicit": false
+  },
+  "Ruelle/Interpolation.lean": {
+    "warningAsError": true,
+    "relaxedAutoImplicit": false,
+    "autoImplicit": false
+  },
+  "Ruelle/KS.lean": {
+    "warningAsError": true,
+    "relaxedAutoImplicit": false,
+    "autoImplicit": false
+  },
+  "Ruelle/Letters.lean": {
+    "warningAsError": true,
+    "relaxedAutoImplicit": false,
+    "autoImplicit": false
+  },
+  "Ruelle/Model.lean": {
+    "warningAsError": true,
+    "relaxedAutoImplicit": false,
+    "autoImplicit": false
+  },
+  "Ruelle/Operators.lean": {
+    "warningAsError": true,
+    "relaxedAutoImplicit": false,
+    "autoImplicit": false
+  },
+  "Ruelle/Reset.lean": {
+    "warningAsError": true,
+    "relaxedAutoImplicit": false,
+    "autoImplicit": false
+  },
+  "Ruelle/Score.lean": {
+    "warningAsError": true,
+    "relaxedAutoImplicit": false,
+    "autoImplicit": false
+  },
+  "Ruelle/Separation.lean": {
+    "warningAsError": true,
+    "relaxedAutoImplicit": false,
+    "autoImplicit": false
+  },
+  "Ruelle/Shift.lean": {
+    "warningAsError": true,
+    "relaxedAutoImplicit": false,
+    "autoImplicit": false
+  },
+  "Ruelle/Spectrum.lean": {
+    "warningAsError": true,
+    "relaxedAutoImplicit": false,
+    "autoImplicit": false
+  },
+  "Ruelle/Strip.lean": {
+    "warningAsError": true,
+    "relaxedAutoImplicit": false,
+    "autoImplicit": false
+  },
+  "Ruelle/Witness.lean": {
+    "warningAsError": true,
+    "relaxedAutoImplicit": false,
+    "autoImplicit": false
+  }
+}

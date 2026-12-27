@@ -1,0 +1,464 @@
+Ruelle.absorbRemainder {V : Type} [NormedAddCommGroup V] [NormedSpace ℂ V] {ι : Type} [Fintype ι] (N : ℕ → ℕ)
+  (B : ℕ → ι → V →L[ℂ] V) (P : ℕ → V →L[ℂ] V) (J : ι → ℝ) (R D : ℕ → ℝ)
+  (lengths : Filter.Tendsto N Filter.atTop Filter.atTop)
+  (small : Filter.Tendsto (fun k => R k / ↑(N k)) Filter.atTop (nhds 0))
+  (large : Filter.Tendsto (fun k => D k / ↑(N k)) Filter.atTop Filter.atTop)
+  (word :
+    ∀ᶠ (k : ℕ) in Filter.atTop,
+      ∀ (w : Fin (N k) → ι),
+        ‖Ruelle.wordOp (B k) (N k) w * P k‖ ≤ Real.exp (R k) * ∏ j, Real.exp (-J (w j) / 2) + Real.exp (-D k))
+  (ε : ℝ) :
+  0 < ε →
+    ∀ᶠ (k : ℕ) in Filter.atTop,
+      ∀ (w : Fin (N k) → ι), ‖Ruelle.wordOp (B k) (N k) w * P k‖ ≤ Real.exp (↑(N k) * ε) * ∏ j, Real.exp (-J (w j) / 2)
+Ruelle.fixedOperatorKS {X : Type} [MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure μ] {f : X → X} {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
+  [CompleteSpace V] (hf : MeasureTheory.MeasurePreserving f μ μ) (j : ℝ → X → ℝ) (hj : MeasureTheory.Integrable (j 1) μ)
+  (m : ℝ → ℕ) (labels : (η : ℝ) → X → Fin (m η)) (hp : ∀ η > 0, Measurable (labels η)) (l : ℝ → ℕ → ℕ)
+  (q : (η : ℝ) → (T : ℕ) → Fin (l η T) → X → ℝ) (S : (η : ℝ) → (T : ℕ) → Fin (l η T) → Set (X × ℝ))
+  (p : (η : ℝ) → (T : ℕ) → Fin (l η T) → ℝ) (E : ℝ → ℕ → Set X) (M : ℝ → ℕ → ℝ) (N : ℝ → ℕ → ℕ → ℕ)
+  (B : (η : ℝ) → (T : ℕ) → ℕ → Fin (l η T) → V →L[ℂ] V) (P : ℕ → V →L[ℂ] V) (U : ℕ → V ≃ₗᵢ[ℂ] V) (ψ : ℕ → V)
+  (Q : ℕ → (X → ℝ) → V →L[ℂ] V) (R D : ℝ → ℕ → ℕ → ℝ) (state : ∀ (k : ℕ), ‖ψ k‖ = 1 ∧ ‖P k‖ ≤ 1)
+  (realize : ∀ (η : ℝ) (T k : ℕ) (i : Fin (l η T)), B η T k i = Ruelle.stepMap (U k ^ T) * Q k (q η T i))
+  (smoothing :
+    ∀ η > 0,
+      ∀ᶠ (T : ℕ) in Filter.atTop,
+        have Q := q η T;
+        have U := S η T;
+        have prices := p η T;
+        (∀ (i : Fin (l η T)), MeasureTheory.Integrable (Q i) μ) ∧
+          (∀ᵐ (x : X) ∂μ, ∑ i, Q i x = 1 ∧ ∀ (i : Fin (l η T)), 0 ≤ Q i x) ∧
+            (∀ (i : Fin (l η T)), 0 < prices i) ∧
+              ∑ i, prices i ≤ 1 ∧
+                (∀ (i : Fin (l η T)), -Real.log (prices i) ≤ M η T) ∧
+                  MeasurableSet (E η T) ∧
+                    μ.real (E η T) * M η T ≤ ↑T * η ∧
+                      (∀ᵐ (x : X) ∂μ,
+                          x ∉ E η T →
+                            ∀ (i : Fin (l η T)),
+                              0 < Q i x →
+                                Ruelle.mass μ (labels η) f T (Ruelle.itinerary (labels η) f T x) ≤ 2 * prices i) ∧
+                        (∀ᵐ (x : X) ∂μ, ∀ (i : Fin (l η T)), 0 < Q i x → (x, 1) ∈ U i) ∧
+                          (∀ (i : Fin (l η T)) (x : X),
+                              (x, 1) ∈ U i → ∀ y ∈ U i, ∀ a < T, |j 1 (f^[a] x) - j 1 (f^[a] y.1)| ≤ η) ∧
+                            ∀ (i : Fin (l η T)), ∀ y ∈ U i, |j (y.2 * ↑T) y.1 - Ruelle.orbit f (j 1) T y.1| ≤ ↑T * η)
+  (propagation :
+    ∀ η > 0,
+      ∀ᶠ (T : ℕ) in Filter.atTop,
+        have n := N η T;
+        have A := B η T;
+        have J := Ruelle.floorJ j T (S η T);
+        Filter.Tendsto n Filter.atTop Filter.atTop ∧
+          (∀ (k : ℕ), Ruelle.IsPartition (fun i => Ruelle.stepMap (U k ^ T) * Q k (q η T i)) (U k ^ T)) ∧
+            (∀ (i : Fin (l η T)),
+                Filter.Tendsto (fun k => (((innerSL ℂ) (ψ k)) ((A k i) (ψ k))).re) Filter.atTop
+                  (nhds (∫ (y : X), q η T i y ∂μ))) ∧
+              (∀ (r : ℝ),
+                  0 < r →
+                    ∀ᶠ (k : ℕ) in Filter.atTop,
+                      ∀ a ≤ n k,
+                        ‖(innerSL ℂ) (ψ k) ∘SL (Ruelle.stepMap (U k ^ T) ^ a) - (innerSL ℂ) (ψ k)‖ ≤ r ∧
+                          ‖(Ruelle.stepMap (U k ^ T) ^ a) ((P k) (ψ k)) - ψ k‖ ≤ r) ∧
+                Filter.Tendsto (fun k => R η T k / ↑(n k)) Filter.atTop (nhds 0) ∧
+                  Filter.Tendsto (fun k => D η T k / ↑(n k)) Filter.atTop Filter.atTop ∧
+                    ∀ᶠ (k : ℕ) in Filter.atTop,
+                      ∀ (w : Fin (n k) → Fin (l η T)),
+                        ‖Ruelle.wordOp (A k) (n k) w * P k‖ ≤
+                          Real.exp (R η T k) * ∏ a, Real.exp (-J (w a) / 2) + Real.exp (-D η T k)) :
+  (∀ η > 0,
+      ∀ᶠ (T : ℕ) in Filter.atTop,
+        ∀ (c : Fin (l η T) → ℝ),
+          ∑ i, Real.exp (c i) * Real.exp (-Ruelle.floorJ j T (S η T) i / 2) ≤ 1 →
+            have a := ∑ i, (∫ (y : X), q η T i y ∂μ) * c i;
+            a ≤ 0 ∧ Filter.Tendsto (fun k => Ruelle.observed (B η T k) (P k) (ψ k) (N η T k) c) Filter.atTop (nhds a)) ∧
+    ENNReal.ofReal ((∫ (x : X), j 1 x ∂μ) / 2) ≤ Ruelle.ks μ f
+Ruelle.coreCost {m : ℕ} (p mass core α : Fin m → ℝ) (M : ℝ) (hp : ∀ (i : Fin m), 0 < p i) (bp : ∑ i, p i ≤ 1)
+  (norm : ∑ i, mass i = 1) (mass0 : ∀ (i : Fin m), 0 ≤ mass i) (prices : ∀ (i : Fin m), mass i ≤ 2 * p i)
+  (sub : ∀ (i : Fin m), core i ≤ mass i) (rest : ∀ (i : Fin m), core i ≤ α i)
+  (cap : ∀ (i : Fin m), -Real.log (p i) ≤ M) :
+  ∑ i, α i * -Real.log (p i) ≤ ∑ i, mass i * -Real.log (mass i) + Real.log 2 + (∑ i, (α i - core i)) * M
+Ruelle.invariantIntegral {X : Type} [MeasurableSpace X] {μ : MeasureTheory.Measure X} {f : X → X}
+  (hf : MeasureTheory.MeasurePreserving f μ μ) {u : X → ℝ} (hu : MeasureTheory.Integrable u μ) :
+  ∫ (x : X), u (f x) ∂μ = ∫ (x : X), u x ∂μ
+Ruelle.orbitMean {X : Type} [MeasurableSpace X] {μ : MeasureTheory.Measure X} {f : X → X}
+  (hf : MeasureTheory.MeasurePreserving f μ μ) {J : X → ℝ} (hj : MeasureTheory.Integrable J μ) (T : ℕ) :
+  MeasureTheory.Integrable (Ruelle.orbit f J T) μ ∧ ∫ (x : X), Ruelle.orbit f J T x ∂μ = ↑T * ∫ (x : X), J x ∂μ
+Ruelle.changeVolume {X : Type} [MeasurableSpace X] {μ : MeasureTheory.Measure X} {f : X → X}
+  (hf : MeasureTheory.MeasurePreserving f μ μ) {J u : X → ℝ} (hj : MeasureTheory.Integrable J μ)
+  (hu : MeasureTheory.Integrable u μ) : ∫ (x : X), J x + u (f x) - u x ∂μ = ∫ (x : X), J x ∂μ
+Ruelle.letterLower {X : Type} [MeasurableSpace X] {μ : MeasureTheory.Measure X} [MeasureTheory.IsProbabilityMeasure μ]
+  {m : ℕ} (q : Fin m → X → ℝ) (L : Fin m → ℝ) (a : X → ℝ) (δ : ℝ) (ha : MeasureTheory.Integrable a μ)
+  (hq : ∀ (i : Fin m), MeasureTheory.Integrable (q i) μ)
+  (localData : ∀ᵐ (x : X) ∂μ, ∑ i, q i x = 1 ∧ ∀ (i : Fin m), 0 ≤ q i x ∧ (0 < q i x → a x - δ ≤ L i)) :
+  ∫ (x : X), a x ∂μ - δ ≤ ∑ i, (∫ (x : X), q i x ∂μ) * L i
+Ruelle.atomMeasurable {X : Type} [MeasurableSpace X] {m : ℕ} {P : X → Fin m} {f : X → X} (hp : Measurable P)
+  (hf : Measurable f) (T : ℕ) (w : Fin T → Fin m) : MeasurableSet (Ruelle.atom P f T w)
+Ruelle.nameIntegral {X : Type} [MeasurableSpace X] {m : ℕ} {P : X → Fin m} {f : X → X} (μ : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure μ] (hp : Measurable P) (hf : Measurable f) (T : ℕ) (g : (Fin T → Fin m) → ℝ) :
+  MeasureTheory.Integrable (fun x => g (Ruelle.itinerary P f T x)) μ ∧
+    ∫ (x : X), g (Ruelle.itinerary P f T x) ∂μ = ∑ w, Ruelle.mass μ P f T w * g w
+Ruelle.massSum {X : Type} [MeasurableSpace X] {m : ℕ} {P : X → Fin m} {f : X → X} (μ : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure μ] (hp : Measurable P) (hf : Measurable f) (T : ℕ) :
+  ∑ w, Ruelle.mass μ P f T w = 1
+Ruelle.positiveName {X : Type} [MeasurableSpace X] {m : ℕ} (μ : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure μ] (P : X → Fin m) (f : X → X) (T : ℕ) :
+  ∀ᵐ (x : X) ∂μ, 0 < Ruelle.mass μ P f T (Ruelle.itinerary P f T x)
+Ruelle.entropyUpper {X : Type} [MeasurableSpace X] {m : ℕ} {P : X → Fin m} {f : X → X} [NeZero m]
+  (μ : MeasureTheory.Measure X) [MeasureTheory.IsProbabilityMeasure μ] (hp : Measurable P) (hf : Measurable f) (T : ℕ) :
+  Ruelle.entropy μ P f T ≤ ↑T * Real.log ↑m
+Ruelle.scoreIntegral {X : Type} [MeasurableSpace X] {μ : MeasureTheory.Measure X} [MeasureTheory.IsProbabilityMeasure μ]
+  {m : ℕ} {P : X → Fin m} {f : X → X} {J : X → ℝ} (hf : MeasureTheory.MeasurePreserving f μ μ) (hp : Measurable P)
+  (hj : MeasureTheory.Integrable J μ) (T : ℕ) (δ : ℝ) :
+  MeasureTheory.Integrable (Ruelle.score μ f P J T δ) μ ∧
+    ∫ (x : X), Ruelle.score μ f P J T δ x ∂μ = (↑T * ∫ (x : X), J x ∂μ) / 2 - Ruelle.entropy μ P f T - δ
+Ruelle.tubeMoment {X : Type} [MeasurableSpace X] {μ : MeasureTheory.Measure X} [MeasureTheory.IsProbabilityMeasure μ]
+  {m : ℕ} {P : X → Fin m} {f : X → X} {J : X → ℝ} {T : ℕ} {δ : ℝ} (hf : MeasureTheory.MeasurePreserving f μ μ)
+  (hp : Measurable P) (hj : MeasureTheory.Integrable J μ) (h : Ruelle.Tube μ f P J T δ) : Ruelle.BlockMoment μ f P J T δ
+Ruelle.blockBound {X : Type} [MeasurableSpace X] {μ : MeasureTheory.Measure X} [MeasureTheory.IsProbabilityMeasure μ]
+  {m : ℕ} {P : X → Fin m} {f : X → X} {J : X → ℝ} {T : ℕ} {δ : ℝ} (hf : MeasureTheory.MeasurePreserving f μ μ)
+  (hp : Measurable P) (hj : MeasureTheory.Integrable J μ) (h : Ruelle.BlockMoment μ f P J T δ) :
+  (↑T * ∫ (x : X), J x ∂μ) / 2 - δ ≤ Ruelle.entropy μ P f T
+Ruelle.momentRate {X : Type} [MeasurableSpace X] {μ : MeasureTheory.Measure X} [MeasureTheory.IsProbabilityMeasure μ]
+  {m : ℕ} {P : X → Fin m} {f : X → X} {J : X → ℝ} [NeZero m] (hf : MeasureTheory.MeasurePreserving f μ μ)
+  (hp : Measurable P) (hj : MeasureTheory.Integrable J μ) (h : Ruelle.MomentBounds μ f P J) :
+  (∫ (x : X), J x ∂μ) / 2 ≤ Ruelle.rate μ f P
+Ruelle.halfRuelle {X : Type} [MeasurableSpace X] {μ : MeasureTheory.Measure X} [MeasureTheory.IsProbabilityMeasure μ]
+  {m : ℕ} {P : X → Fin m} {f : X → X} {J : X → ℝ} [NeZero m] (hf : MeasureTheory.MeasurePreserving f μ μ)
+  (hp : Measurable P) (hj : MeasureTheory.Integrable J μ) (h : Ruelle.TubeBounds μ f P J) :
+  (∫ (x : X), J x ∂μ) / 2 ≤ Ruelle.rate μ f P
+Ruelle.bitOrbit (T : ℕ) (x : ℕ → Fin 2) : Ruelle.orbit Ruelle.shift (Ruelle.expansion 1) T x = ↑T * (2 * Real.log 2)
+Ruelle.bitFloor (T : ℕ) (i : Fin (2 ^ T)) :
+  Ruelle.floorJ Ruelle.expansion T (Ruelle.bitSupport T) i = ↑T * (2 * Real.log 2)
+Ruelle.priceSum (T : ℕ) : ∑ x, Ruelle.bitPrice T = 1
+Ruelle.scalarNorm (T : ℕ) (i : Fin (2 ^ T)) : ‖Ruelle.scalarStep T i‖ = Ruelle.bitPrice T
+Ruelle.scalarSum (T : ℕ) : ∑ i, Ruelle.scalarStep T i = 1
+Ruelle.scalarPhase (T : ℕ) (z : Fin (2 ^ T) → ℂ) (hz : ∀ (i : Fin (2 ^ T)), ‖z i‖ ≤ 1) :
+  ‖∑ i, z i • Ruelle.scalarStep T i‖ ≤ 1
+Ruelle.scalarDispersion (T n : ℕ) (w : Fin n → Fin (2 ^ T)) :
+  ‖Ruelle.wordOp (Ruelle.scalarStep T) n w‖ ≤
+    ∏ a, Real.exp (-Ruelle.floorJ Ruelle.expansion T (Ruelle.bitSupport T) (w a) / 2)
+Ruelle.bitMean (T : ℕ) (i : Fin (2 ^ T)) : ∫ (x : ℕ → Fin 2), Ruelle.bitLetter T i x ∂Ruelle.bits = Ruelle.bitPrice T
+Ruelle.identityBlock (T : ℕ) : Ruelle.stepMap (LinearIsometryEquiv.refl ℂ ℂ ^ T) = 1
+Ruelle.scalarPartition (T : ℕ) : Ruelle.IsPartition (Ruelle.scalarStep T) (LinearIsometryEquiv.refl ℂ ℂ ^ T)
+Ruelle.binaryFixedKS : ENNReal.ofReal (Real.log 2) ≤ Ruelle.ks Ruelle.bits Ruelle.shift
+Ruelle.exteriorError {V : Type} [NormedAddCommGroup V] [NormedSpace ℂ V] (B S : V →L[ℂ] V) (u v : V) (L : V →L[ℂ] ℂ)
+  (a b : ℕ) {r : ℝ} (hr : r ≤ 1) (hu : ‖u‖ ≤ 1) (hl : ‖L‖ ≤ 1) (hb : ‖B‖ ≤ 2) (left : ‖L ∘SL (S ^ a) - L‖ ≤ r)
+  (right : ‖(S ^ b) v - u‖ ≤ r) : |(L ((S ^ a) (B ((S ^ b) v)))).re - (L (B u)).re| ≤ 6 * r
+Ruelle.occupationError {V : Type} [NormedAddCommGroup V] [NormedSpace ℂ V] {ι : Type} [Fintype ι] [DecidableEq ι]
+  (B : ι → V →L[ℂ] V) (u v : V) (L : V →L[ℂ] ℂ) (i : ι) (n : ℕ) (hn : 0 < n) {r : ℝ} (hr : r ≤ 1) (hu : ‖u‖ ≤ 1)
+  (hl : ‖L‖ ≤ 1) (hb : ‖B i‖ ≤ 2) (left : ∀ a ≤ n, ‖L ∘SL ((∑ j, B j) ^ a) - L‖ ≤ r)
+  (right : ∀ b ≤ n, ‖((∑ j, B j) ^ b) v - u‖ ≤ r) :
+  |Ruelle.occupation (Ruelle.amplitude B v L n) i - (L ((B i) u)).re| ≤ 6 * r
+Ruelle.insertion {V : Type} [AddCommGroup V] (U A : V → V) (u : V) (φ : V →+ ℝ) (fixed : U u = u)
+  (left : ∀ (v : V), φ (U v) = φ v) (k : ℕ) :
+  (Ruelle.firstJet U A u k).1 = u ∧ φ (Ruelle.firstJet U A u k).2 = ↑k * φ (A u)
+Ruelle.placements (k : ℕ) : k + k * (k - 1) = k * k
+Ruelle.signedControl :
+  Ruelle.entry 0 1 = -1 / 8 ∧
+    Ruelle.entry 1 0 = 1 / 8 ∧ ∑ a, ∑ b, Ruelle.entry a b = 1 ∧ ∑ a, ∑ b, |Ruelle.entry a b| = 2
+Ruelle.phaseLoss {m : ℕ} (p x y : Fin m → ℝ) (hp : ∀ (i : Fin m), 0 ≤ p i) (norm : ∑ i, p i = 1)
+  (unit : ∀ (i : Fin m), x i ^ 2 + y i ^ 2 = 1) :
+  have loss := ∑ i, ∑ j, p i * p j * ((x i - x j) ^ 2 + (y i - y j) ^ 2);
+  loss = 2 * (1 - (∑ i, p i * x i) ^ 2 - (∑ i, p i * y i) ^ 2) ∧ 0 ≤ loss
+Ruelle.timeFloor (K L T N r p : ℝ) (hk : 0 < K) (hl : 0 < L) (ht : 0 < T) (hn : 0 < N) (lo : N * T ≤ K * L)
+  (hi : K * L < (N + 1) * T) (hr : 0 ≤ r) (order : 1 + K * r / T < p) :
+  0 ≤ L / N - T / K ∧ L / N - T / K < T / (K * N) ∧ L < p * L - r * N
+Ruelle.rankOne (m r : ℝ) (hm : 0 < m) :
+  Ruelle.akn (m + 2 * r) ((m + r) * 2) = r ∧ Ruelle.gain (m + 2 * r) ((m + r) * 2) = m / 2 ∧ 0 < m / 2
+Ruelle.rankTable (l : ℝ) (hl : 2 ≤ l) :
+  Ruelle.gain (2 * l - 2 + 2 * 1) ((2 * l - 2 + 1) * 2) = l - 1 ∧
+    Ruelle.gain (4 * l - 4 + 2 * 3) ((4 * l - 4 + 3) * 2) = 2 * l - 2 ∧
+      Ruelle.gain (8 + 2 * 7) ((8 + 7) * 2) = 4 ∧ 0 < l - 1 ∧ 0 < 2 * l - 2
+Ruelle.mixedSpectrum (n b low last t : ℝ) (hn : 1 < n) (hl : low < b) (hc : last ≤ b) (ht : t ≤ 1) :
+  have D := n * b * t + (1 - t) * (last + (n - 1) * low);
+  Ruelle.gain D (n * b) = (1 - t) * (n * b - last - (n - 1) * low) / 2 ∧ (0 < Ruelle.gain D (n * b) ↔ t < 1)
+Ruelle.compactGain {X : Type} [TopologicalSpace X] (S : Set X) (D h : X → ℝ) (B : ℝ) (compact : IsCompact S)
+  (cont : ContinuousOn D S) (bound : ∀ x ∈ S, D x ≤ B) (excl : ∀ x ∈ S, D x = B → h x < B / 2)
+  (closed : IsClosed {x | D x / 2 ≤ h x}) : ∃ ε, 0 < ε ∧ ∀ x ∈ S, D x / 2 ≤ h x → Ruelle.akn (D x) B + ε ≤ h x
+Ruelle.continuedOrbit (H D B orbit sup Δ : ℝ) (half : D / 2 ≤ H) (admissible : D ≤ sup) (sep : Δ / 2 < orbit - sup)
+  (cap : orbit ≤ B) : Ruelle.akn D B + Δ / 4 < H
+Ruelle.radialBound (u t η v : ℝ) (hu : 0 ≤ u) (ht : t ≤ u) (he : 0 ≤ η) (hv : v ≤ 0) :
+  (1 - 2 * u * u + 2 * t * u) * η + u * v ≤ η
+Ruelle.riccati {R : Type} [Ring R] (A B : R) : A * A - B * B = A * (A - B) + (A - B) * B
+Ruelle.indexComparison {V : Type} (I J E : V → ℝ) (v w : V) (minimum : ∀ (z : V), J w ≤ J z)
+  (excess : ∀ (z : V), J z - I z ≤ E z) : J w - I v ≤ E v
+Ruelle.traceGain (n τ B old orbit new : ℝ) (hb : 0 < B) (near : old - n * τ / (8 * B) < orbit)
+  (trace : n * τ / 2 ≤ 2 * B * (new - orbit)) : old + n * τ / (8 * B) < new
+Ruelle.concentration (old new θ : ℝ) (sep : old < new) (mass : θ ≤ 1) (upper : new ≤ (1 - θ) * old + θ * new) : θ = 1
+Ruelle.letterBound {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] {ι : Type} [Fintype ι] {B : ι → V →L[ℂ] V}
+  {U : V ≃ₗᵢ[ℂ] V} (h : Ruelle.IsPartition B U) (i : ι) : ‖B i‖ ≤ 1
+Ruelle.stripEstimate {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] {ι : Type} [Fintype ι] [CompleteSpace V]
+  (B : ι → V →L[ℂ] V) (P : V →L[ℂ] V) (U : V ≃ₗᵢ[ℂ] V) (ψ : V) (J c : ι → ℝ) {n : ℕ} (hn : 0 < n)
+  (part : Ruelle.IsPartition B U) (unit : ‖ψ‖ = 1) (cut : ‖P‖ ≤ 1)
+  (budget : ∑ i, Real.exp (c i) * Real.exp (-J i / 2) ≤ 1) (ε : ℝ)
+  (word : ∀ (w : Fin n → ι), ‖Ruelle.wordOp B n w * P‖ ≤ Real.exp (↑n * ε) * ∏ j, Real.exp (-J (w j) / 2)) {M s : ℝ}
+  (bound : ∀ (i : ι), |c i - ε| ≤ M) (hs : 0 < s) (hs' : s < 1) :
+  have F := Ruelle.history (Ruelle.matrixWord B P ψ n) fun i => c i - ε;
+  (F 0).re + s * (deriv F 0).re ≤ 1 + s ^ 2 + 4 * (Real.exp M * 2) * s ^ 2
+Ruelle.interpolatedScore {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] {ι : Type} [Fintype ι]
+  [DecidableEq ι] [CompleteSpace V] (N : ℕ → ℕ) (B : ℕ → ι → V →L[ℂ] V) (P : ℕ → V →L[ℂ] V) (U : ℕ → V ≃ₗᵢ[ℂ] V)
+  (ψ : ℕ → V) (α J c : ι → ℝ) (norm : ∑ i, α i = 1) (budget : ∑ i, Real.exp (c i) * Real.exp (-J i / 2) ≤ 1)
+  (lengths : Filter.Tendsto N Filter.atTop Filter.atTop) (state : ∀ (k : ℕ), ‖ψ k‖ = 1 ∧ ‖P k‖ ≤ 1)
+  (part : ∀ (k : ℕ), Ruelle.IsPartition (B k) (U k))
+  (massLimit : Filter.Tendsto (fun k => (∑ w, Ruelle.matrixWord (B k) (P k) (ψ k) (N k) w).re) Filter.atTop (nhds 1))
+  (marginal :
+    ∀ (i : ι),
+      Filter.Tendsto (fun k => Ruelle.occupation (Ruelle.matrixWord (B k) (P k) (ψ k) (N k)) i) Filter.atTop
+        (nhds (α i)))
+  (disp : Ruelle.Disperses N B P J) :
+  ∑ i, α i * c i ≤ 0 ∧
+    Filter.Tendsto (fun k => Ruelle.observed (B k) (P k) (ψ k) (N k) c) Filter.atTop (nhds (∑ i, α i * c i))
+Ruelle.operatorScore {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] {ι : Type} [Fintype ι] [DecidableEq ι]
+  [CompleteSpace V] (N : ℕ → ℕ) (B : ℕ → ι → V →L[ℂ] V) (P : ℕ → V →L[ℂ] V) (U : ℕ → V ≃ₗᵢ[ℂ] V) (ψ : ℕ → V)
+  (α J c : ι → ℝ) (norm : ∑ i, α i = 1) (budget : ∑ i, Real.exp (c i) * Real.exp (-J i / 2) ≤ 1)
+  (lengths : Filter.Tendsto N Filter.atTop Filter.atTop) (state : ∀ (k : ℕ), ‖ψ k‖ = 1 ∧ ‖P k‖ ≤ 1)
+  (part : ∀ (k : ℕ), Ruelle.IsPartition (B k) (U k))
+  (limit : ∀ (i : ι), Filter.Tendsto (fun k => (((innerSL ℂ) (ψ k)) ((B k i) (ψ k))).re) Filter.atTop (nhds (α i)))
+  (exterior :
+    ∀ (r : ℝ),
+      0 < r →
+        ∀ᶠ (k : ℕ) in Filter.atTop,
+          ∀ a ≤ N k,
+            ‖(innerSL ℂ) (ψ k) ∘SL (Ruelle.stepMap (U k) ^ a) - (innerSL ℂ) (ψ k)‖ ≤ r ∧
+              ‖(Ruelle.stepMap (U k) ^ a) ((P k) (ψ k)) - ψ k‖ ≤ r)
+  (disp : Ruelle.Disperses N B P J) :
+  ∑ i, α i * c i ≤ 0 ∧
+    Filter.Tendsto (fun k => Ruelle.observed (B k) (P k) (ψ k) (N k) c) Filter.atTop (nhds (∑ i, α i * c i))
+Ruelle.polynomialStrip {ι : Type} [Fintype ι] {N : ℕ} {A : (Fin N → ι) → ℂ} (hN : 0 < N) (b : ι → ℝ) {B s : ℝ}
+  (hB : ∀ (i : ι), |b i| ≤ B) (hs : 0 < s) (hs' : s < 1)
+  (phase : ∀ (u : ι → ℂ), (∀ (i : ι), ‖u i‖ ≤ 1) → ‖Ruelle.wave A u‖ ≤ 1 + s ^ 2)
+  (right : ∀ (z : ℂ), z.re = ↑N → ‖Ruelle.history A b z‖ ≤ 1) :
+  (Ruelle.history A b 0).re + s * (deriv (Ruelle.history A b) 0).re ≤ 1 + s ^ 2 + 4 * (Real.exp B * 2) * s ^ 2
+Ruelle.insertionMean {ι : Type} [Fintype ι] {N : ℕ} [DecidableEq ι] (A : (Fin N → ι) → ℂ) (b : ι → ℝ) :
+  (deriv (Ruelle.history A b) 0).re = ∑ i, Ruelle.occupation A i * b i
+Ruelle.entropyNonneg {X : Type} [MeasurableSpace X] {m : ℕ} (μ : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure μ] (P : X → Fin m) (f : X → X) (T : ℕ) : 0 ≤ Ruelle.entropy μ P f T
+Ruelle.entropySubadditive {X : Type} [MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure μ] {f : X → X} {m : ℕ} {P : X → Fin m}
+  (hf : MeasureTheory.MeasurePreserving f μ μ) (hp : Measurable P) : Subadditive (Ruelle.entropy μ P f)
+Ruelle.rateLimit {X : Type} [MeasurableSpace X] {μ : MeasureTheory.Measure X} [MeasureTheory.IsProbabilityMeasure μ]
+  {f : X → X} {m : ℕ} {P : X → Fin m} (hf : MeasureTheory.MeasurePreserving f μ μ) (hp : Measurable P) :
+  Filter.Tendsto (fun T => Ruelle.entropy μ P f T / ↑T) Filter.atTop (nhds (Ruelle.rate μ f P))
+Ruelle.partitionLeKS {X : Type} [MeasurableSpace X] {m : ℕ} {P : X → Fin m} (μ : MeasureTheory.Measure X) (f : X → X)
+  (hp : Measurable P) : ENNReal.ofReal (Ruelle.rate μ f P) ≤ Ruelle.ks μ f
+Ruelle.partitionMass {X : Type} [MeasurableSpace X] {μ : MeasureTheory.Measure X} [MeasureTheory.IsProbabilityMeasure μ]
+  {l : ℕ} {q : Fin l → X → ℝ} (hi : ∀ (i : Fin l), MeasureTheory.Integrable (q i) μ)
+  (h : ∀ᵐ (x : X) ∂μ, ∑ i, q i x = 1) : ∑ i, ∫ (x : X), q i x ∂μ = 1
+Ruelle.smoothCost {X : Type} [MeasurableSpace X] {μ : MeasureTheory.Measure X} [MeasureTheory.IsProbabilityMeasure μ]
+  {f : X → X} {m l : ℕ} {P : X → Fin m} (hp : Measurable P) (hf : Measurable f) (T : ℕ) (p : Fin l → ℝ)
+  (q : Fin l → X → ℝ) (E : Set X) (M : ℝ) (he : MeasurableSet E) (hi : ∀ (i : Fin l), MeasureTheory.Integrable (q i) μ)
+  (price : ∀ (i : Fin l), 0 < p i) (cap : ∀ (i : Fin l), -Real.log (p i) ≤ M)
+  (cover : ∀ᵐ (x : X) ∂μ, ∑ i, q i x = 1 ∧ ∀ (i : Fin l), 0 ≤ q i x)
+  (core : ∀ᵐ (x : X) ∂μ, x ∉ E → ∀ (i : Fin l), 0 < q i x → Ruelle.mass μ P f T (Ruelle.itinerary P f T x) ≤ 2 * p i) :
+  ∑ i, (∫ (x : X), q i x ∂μ) * -Real.log (p i) ≤ Ruelle.entropy μ P f T + Real.log 2 + μ.real E * M
+Ruelle.orbitOscillation {X : Type} (f : X → X) (J : X → ℝ) (T : ℕ) (x y : X) (η : ℝ)
+  (h : ∀ k < T, |J (f^[k] x) - J (f^[k] y)| ≤ η) : Ruelle.orbit f J T x - Ruelle.orbit f J T y ≤ ↑T * η
+Ruelle.floorMean {X : Type} [MeasurableSpace X] {μ : MeasureTheory.Measure X} [MeasureTheory.IsProbabilityMeasure μ]
+  {f : X → X} {l : ℕ} (hf : MeasureTheory.MeasurePreserving f μ μ) (j : ℝ → X → ℝ)
+  (hj : MeasureTheory.Integrable (j 1) μ) (T : ℕ) (η : ℝ) (q : Fin l → X → ℝ) (S : Fin l → Set (X × ℝ))
+  (hi : ∀ (i : Fin l), MeasureTheory.Integrable (q i) μ)
+  (cover : ∀ᵐ (x : X) ∂μ, ∑ i, q i x = 1 ∧ ∀ (i : Fin l), 0 ≤ q i x)
+  (support : ∀ᵐ (x : X) ∂μ, ∀ (i : Fin l), 0 < q i x → (x, 1) ∈ S i)
+  (osc : ∀ (i : Fin l) (x : X), (x, 1) ∈ S i → ∀ y ∈ S i, ∀ k < T, |j 1 (f^[k] x) - j 1 (f^[k] y.1)| ≤ η)
+  (radial : ∀ (i : Fin l), ∀ y ∈ S i, |j (y.2 * ↑T) y.1 - Ruelle.orbit f (j 1) T y.1| ≤ ↑T * η) :
+  ↑T * ∫ (x : X), j 1 x ∂μ - 2 * ↑T * η ≤ ∑ i, (∫ (x : X), q i x ∂μ) * Ruelle.floorJ j T S i
+Ruelle.equalRate (m r : ℝ) : (m + 2 * r) * Real.log 2 = (m + 2 * r) * Real.log 4 / 2
+Ruelle.walshLoss (m r N T k : ℝ) (hm : 0 ≤ m) (hr : 0 ≤ r) :
+  (m + 2 * r) * N * T - (m + r) * k ≤ m * max 0 (N * T - k) + r * max 0 (2 * N * T - k)
+Ruelle.walshCount (a b : ℕ) : (2 ^ a * 2 ^ b) ^ 2 = 4 ^ a * 4 ^ b
+Ruelle.wavePower {V : Type} [NormedAddCommGroup V] [NormedSpace ℂ V] {ι : Type} [Fintype ι] (B : ι → V →L[ℂ] V) (v : V)
+  (L : V →L[ℂ] ℂ) (u : ι → ℂ) (n : ℕ) : Ruelle.wave (Ruelle.amplitude B v L n) u = L (((∑ i, u i • B i) ^ n) v)
+Ruelle.totalAmplitude {V : Type} [NormedAddCommGroup V] [NormedSpace ℂ V] {ι : Type} [Fintype ι] (B : ι → V →L[ℂ] V)
+  (v : V) (L : V →L[ℂ] ℂ) (n : ℕ) : ∑ w, Ruelle.amplitude B v L n w = L (((∑ i, B i) ^ n) v)
+Ruelle.coefficientBound {V : Type} [NormedAddCommGroup V] [NormedSpace ℂ V] (C : V →L[ℂ] V) (v : V) (L : V →L[ℂ] ℂ)
+  (hv : ‖v‖ ≤ 1) (hl : ‖L‖ ≤ 1) : ‖L (C v)‖ ≤ ‖C‖
+Ruelle.singleInsertion {V : Type} [NormedAddCommGroup V] [NormedSpace ℂ V] {ι : Type} [Fintype ι] [DecidableEq ι]
+  (B : ι → V →L[ℂ] V) (v : V) (L : V →L[ℂ] ℂ) (i : ι) (n : ℕ) (j : Fin n) :
+  (∑ w, if w j = i then Ruelle.amplitude B v L n w else 0) =
+    L (((∑ a, B a) ^ (n - 1 - ↑j)) ((B i) (((∑ a, B a) ^ ↑j) v)))
+Ruelle.occupationInsertions {V : Type} [NormedAddCommGroup V] [NormedSpace ℂ V] {ι : Type} [Fintype ι] [DecidableEq ι]
+  (B : ι → V →L[ℂ] V) (v : V) (L : V →L[ℂ] ℂ) (i : ι) (n : ℕ) :
+  Ruelle.occupation (Ruelle.amplitude B v L n) i =
+    (∑ j, (L (((∑ a, B a) ^ (n - 1 - ↑j)) ((B i) (((∑ a, B a) ^ ↑j) v)))).re) / ↑n
+Ruelle.pairNorm (z : ℂ) : ‖Ruelle.basisOne 0 + lp.single 1 1 z‖ = 1 + ‖z‖
+Ruelle.rejectBanachRankOneReset :
+  have x := Ruelle.basisOne 0;
+  have y := Ruelle.basisOne 1;
+  have u := (1 / 2) • (x + y);
+  have C := fun v => (↑v 0 + ↑v 1) • u;
+  (C x = u ∧ C y = u ∧ C (x - y) = 0 ∧ ‖x - y‖ = 2) ∧ ¬Isometry C ∧ ¬Nonempty (InnerProductSpace ℂ ↥(lp (fun x => ℂ) 1))
+Ruelle.meanScore {ι : Type} [Fintype ι] {p c : ι → ℝ} (hp : ∀ (i : ι), 0 ≤ p i) (norm : ∑ i, p i = 1)
+  (h : Ruelle.Moment p c) : ∑ i, p i * c i ≤ 0
+Ruelle.momentSeparation :
+  have p := fun x => 1 / 2;
+  have c := fun i => if i = 0 then 2 else -2;
+  (∀ (i : Fin 2), 0 < p i) ∧ ∑ i, p i = 1 ∧ ∑ i, p i * c i = 0 ∧ ¬Ruelle.Moment p c
+Ruelle.cancelPrice (J p : ℝ) (hp : 0 < p) : Real.exp (J / 2 + Real.log p) * Real.exp (-J / 2) = p
+Ruelle.wordMass {m : ℕ} (N : ℕ) (J p : Fin m → ℝ) (hp : ∀ (i : Fin m), 0 < p i) :
+  ∑ w, ∏ j, Real.exp (J (w j) / 2 + Real.log (p (w j))) * Real.exp (-J (w j) / 2) = (∑ i, p i) ^ N
+Ruelle.pricedScore {ι : Type} [Fintype ι] (α J p : ι → ℝ) (hp : ∀ (i : ι), 0 < p i) (budget : ∑ i, p i ≤ 1)
+  (ha : ∀ (i : ι), 0 ≤ α i) (norm : ∑ i, α i = 1) (dispersion : ∀ (i : ι), α i ≤ Real.exp (-J i / 2)) :
+  (∑ i, α i * J i) / 2 ≤ ∑ i, α i * -Real.log (p i)
+Ruelle.allFairScores (c : Fin 2 → ℝ) (budget : ∑ i, Real.exp (c i) * Real.exp (-Ruelle.splitCost i / 2) ≤ 1) :
+  ∑ i, 1 / 2 * c i ≤ 0
+Ruelle.repeatedFailure (b : Fin 2 → ℂ) (hb : 1 / 2 ≤ ‖b 0‖) :
+  ¬Ruelle.Disperses id (fun x i => b i • 1) (fun x => 1) Ruelle.splitCost
+Ruelle.fairObservation (B : Fin 2 → ℂ →L[ℂ] ℂ) (hs : ∑ i, B i = 1)
+  (hm : ∀ (i : Fin 2), (((innerSL ℂ) 1) ((B i) 1)).re = 1 / 2) (c : Fin 2 → ℝ)
+  (budget : ∑ i, Real.exp (c i) * Real.exp (-Ruelle.splitCost i / 2) ≤ 1) :
+  ∑ i, 1 / 2 * c i ≤ 0 ∧ Filter.Tendsto (fun k => Ruelle.observed B 1 1 k c) Filter.atTop (nhds (∑ i, 1 / 2 * c i))
+Ruelle.rejectReverseOperatorScore :
+  have B := Ruelle.scalarStep 1;
+  Ruelle.IsPartition B (LinearIsometryEquiv.refl ℂ ℂ ^ 1) ∧
+    (∀ (i : Fin 2), (((innerSL ℂ) 1) ((B i) 1)).re = 1 / 2) ∧
+      (∀ (c : Fin 2 → ℝ),
+          ∑ i, Real.exp (c i) * Real.exp (-Ruelle.splitCost i / 2) ≤ 1 →
+            ∑ i, 1 / 2 * c i ≤ 0 ∧
+              Filter.Tendsto (fun k => Ruelle.observed B 1 1 k c) Filter.atTop (nhds (∑ i, 1 / 2 * c i))) ∧
+        ¬Ruelle.Disperses id (fun x => B) (fun x => 1) Ruelle.splitCost
+Ruelle.rejectReversePolydisk :
+  have B := fun i => Ruelle.twist i • 1;
+  ∑ i, B i = 1 ∧
+    (∀ (v : ℂ), ∑ i, ‖(B i) v‖ ^ 2 = ‖v‖ ^ 2) ∧
+      (∀ (c : Fin 2 → ℝ),
+          ∑ i, Real.exp (c i) * Real.exp (-Ruelle.splitCost i / 2) ≤ 1 →
+            ∑ i, 1 / 2 * c i ≤ 0 ∧
+              Filter.Tendsto (fun k => Ruelle.observed B 1 1 k c) Filter.atTop (nhds (∑ i, 1 / 2 * c i))) ∧
+        ¬Ruelle.Disperses id (fun x => B) (fun x => 1) Ruelle.splitCost ∧
+          ¬∀ (z : Fin 2 → ℂ), (∀ (i : Fin 2), ‖z i‖ ≤ 1) → ‖∑ i, z i • B i‖ ≤ 1
+Ruelle.fairProb : MeasureTheory.IsProbabilityMeasure Ruelle.fair
+Ruelle.bitsProb : MeasureTheory.IsProbabilityMeasure Ruelle.bits
+Ruelle.readMeasurable : Measurable Ruelle.readBit
+Ruelle.shiftPreserves : MeasureTheory.MeasurePreserving Ruelle.shift Ruelle.bits Ruelle.bits
+Ruelle.readIterate (x : ℕ → Fin 2) (j : ℕ) : Ruelle.readBit (Ruelle.shift^[j] x) = x j
+Ruelle.bitMass (T : ℕ) (w : Fin T → Fin 2) :
+  Ruelle.mass Ruelle.bits Ruelle.readBit Ruelle.shift T w = Real.exp (-(↑T * Real.log 2))
+Ruelle.bitEntropy (T : ℕ) : Ruelle.entropy Ruelle.bits Ruelle.readBit Ruelle.shift T = ↑T * Real.log 2
+Ruelle.bitRate : Ruelle.rate Ruelle.bits Ruelle.shift Ruelle.readBit = Real.log 2
+Ruelle.constantTubes : Ruelle.TubeBounds Ruelle.bits Ruelle.shift Ruelle.readBit fun x => 2 * Real.log 2
+Ruelle.zerosMeasurable (t : ℕ) : MeasurableSet (Ruelle.zeros t)
+Ruelle.burstMean :
+  MeasureTheory.Integrable Ruelle.burst Ruelle.bits ∧ ∫ (x : ℕ → Fin 2), Ruelle.burst x ∂Ruelle.bits = 2 * Real.log 2
+Ruelle.zeroRun (t : ℕ) (x : ℕ → Fin 2) (hx : ∀ j ≤ t, x j = 0) :
+  Ruelle.orbit Ruelle.shift Ruelle.burst t x = ↑t * (5 * Real.log 2)
+Ruelle.burstFailure : ¬Ruelle.MomentBounds Ruelle.bits Ruelle.shift Ruelle.readBit Ruelle.burst
+Ruelle.positiveSeparation :
+  MeasureTheory.IsProbabilityMeasure Ruelle.bits ∧
+    MeasureTheory.MeasurePreserving Ruelle.shift Ruelle.bits Ruelle.bits ∧
+      Measurable Ruelle.readBit ∧
+        MeasureTheory.Integrable Ruelle.burst Ruelle.bits ∧
+          (∀ (x : ℕ → Fin 2), 0 < Ruelle.burst x) ∧
+            (∀ (t : ℕ), Ruelle.entropy Ruelle.bits Ruelle.readBit Ruelle.shift t = ↑t * Real.log 2) ∧
+              (∫ (x : ℕ → Fin 2), Ruelle.burst x ∂Ruelle.bits) / 2 =
+                  Ruelle.rate Ruelle.bits Ruelle.shift Ruelle.readBit ∧
+                0 < Ruelle.rate Ruelle.bits Ruelle.shift Ruelle.readBit ∧
+                  ¬Ruelle.MomentBounds Ruelle.bits Ruelle.shift Ruelle.readBit Ruelle.burst ∧
+                    ¬Ruelle.TubeBounds Ruelle.bits Ruelle.shift Ruelle.readBit Ruelle.burst
+Ruelle.gainIdentity (D B : ℝ) : Ruelle.gain D B = (B - D) / 2
+Ruelle.deficits {X : Type} [MeasurableSpace X] {μ : MeasureTheory.Measure X} [MeasureTheory.IsProbabilityMeasure μ]
+  {n : ℕ} (χ : Fin n → X → ℝ) (b : ℝ) (hi : ∀ (i : Fin n), MeasureTheory.Integrable (χ i) μ)
+  (cap : ∀ᵐ (x : X) ∂μ, ∀ (i : Fin n), χ i x ≤ b) :
+  have D := ∫ (x : X), ∑ i, χ i x ∂μ;
+  Ruelle.gain D (↑n * b) = (∫ (x : X), ∑ i, (b - χ i x) ∂μ) / 2 ∧
+    D ≤ ↑n * b ∧ (Ruelle.gain D (↑n * b) = 0 ↔ ∀ᵐ (x : X) ∂μ, ∀ (i : Fin n), χ i x = b)
+Ruelle.spectralGain {X : Type} [MeasurableSpace X] {μ : MeasureTheory.Measure X} [MeasureTheory.IsProbabilityMeasure μ]
+  {f : X → X} (hf : MeasureTheory.MeasurePreserving f μ μ) {m : ℕ} [NeZero m] {P : X → Fin m} (hp : Measurable P)
+  {J : X → ℝ} (hj : MeasureTheory.Integrable J μ) (tubes : Ruelle.TubeBounds μ f P J) {n : ℕ} (χ : Fin n → X → ℝ)
+  (b : ℝ) (hi : ∀ (i : Fin n), MeasureTheory.Integrable (χ i) μ) (cap : ∀ᵐ (x : X) ∂μ, ∀ (i : Fin n), χ i x ≤ b)
+  (oseledets : ∫ (x : X), J x ∂μ = ∫ (x : X), ∑ i, χ i x ∂μ) (anis : ¬∀ᵐ (x : X) ∂μ, ∀ (i : Fin n), χ i x = b) :
+  have D := ∫ (x : X), J x ∂μ;
+  (∫ (x : X), ∑ i, (b - χ i x) ∂μ) / 2 ≤ Ruelle.rate μ f P - Ruelle.akn D (↑n * b) ∧
+    Ruelle.akn D (↑n * b) < Ruelle.rate μ f P
+Ruelle.varianceGain {X : Type} [MeasurableSpace X] {μ : MeasureTheory.Measure X} [MeasureTheory.IsProbabilityMeasure μ]
+  {Y : X → ℝ} {B : ℝ} (hy : MeasureTheory.Integrable Y μ) (bounds : ∀ᵐ (x : X) ∂μ, 0 ≤ Y x ∧ Y x ≤ B)
+  (hv : MeasureTheory.Integrable (fun x => (Y x - ∫ (y : X), Y y ∂μ) ^ 2) μ) :
+  have D := ∫ (x : X), Y x ∂μ;
+  ∫ (x : X), (Y x - D) ^ 2 ∂μ ≤ 2 * D * Ruelle.gain D B
+Ruelle.decomposition {X : Type} [MeasurableSpace X] {μ : MeasureTheory.Measure X} {h D : X → ℝ}
+  (hh : MeasureTheory.Integrable h μ) (hd : MeasureTheory.Integrable D μ) (H A : ℝ) (aff : H = ∫ (x : X), h x ∂μ)
+  (dis : A = ∫ (x : X), D x ∂μ) : ∫ (x : X), D x - 2 * h x ∂μ = A - 2 * H
+Ruelle.totalDeficit {X : Type} [MeasurableSpace X] {μ : MeasureTheory.Measure X} [MeasureTheory.IsProbabilityMeasure μ]
+  {f : X → X} (hf : MeasureTheory.MeasurePreserving f μ μ) {m : ℕ} [NeZero m] {P : X → Fin m} (hp : Measurable P)
+  {J : X → ℝ} (hj : MeasureTheory.Integrable J μ) (tubes : Ruelle.TubeBounds μ f P J) {E : Type} [MeasurableSpace E]
+  {ν : MeasureTheory.Measure E} {h D : E → ℝ} (hh : MeasureTheory.Integrable h ν) (hd : MeasureTheory.Integrable D ν)
+  (aff : Ruelle.rate μ f P = ∫ (x : E), h x ∂ν) (dis : ∫ (x : X), J x ∂μ = ∫ (x : E), D x ∂ν) :
+  ∫ (x : E), D x - 2 * h x ∂ν ≤ 0
+Ruelle.pesinMixture {w d e : ℝ} (hd : 0 < d) (he : 0 < e) :
+  (w * d + (1 - w) * e) / 2 ≤ w * d + (1 - w) * 0 ↔ e / (d + e) ≤ w
+Ruelle.quarterExample (D : ℝ) (hd : 0 < D) :
+  D - 2 * D < 0 ∧
+    1 / 4 * (D - 2 * D) + 3 / 4 * (D - 2 * 0) = D / 2 ∧
+      D / 2 > 0 ∧ 1 / 2 * (D - 2 * D) + 1 / 2 * (D - 2 * 0) = 0 ∧ 0 < D - 2 * 0
+Ruelle.pesinSaturation {X : Type} [MeasurableSpace X] {μ : MeasureTheory.Measure X} {h D : X → ℝ}
+  (hh : MeasureTheory.Integrable h μ) (hd : MeasureTheory.Integrable D μ) (ruelle : ∀ᵐ (x : X) ∂μ, h x ≤ D x) :
+  ∫ (x : X), h x ∂μ = ∫ (x : X), D x ∂μ ↔ ∀ᵐ (x : X) ∂μ, h x = D x
+Ruelle.jacobianVariance {X : Type} [MeasurableSpace X] {μ : MeasureTheory.Measure X} (J Y : X → ℝ) (D : ℝ)
+  (within : MeasureTheory.Integrable (fun x => (J x - Y x) ^ 2) μ)
+  (between : MeasureTheory.Integrable (fun x => (Y x - D) ^ 2) μ)
+  (cross : MeasureTheory.Integrable (fun x => (J x - Y x) * (Y x - D)) μ)
+  (orthogonal : ∫ (x : X), (J x - Y x) * (Y x - D) ∂μ = 0) :
+  ∫ (x : X), (J x - D) ^ 2 ∂μ = ∫ (x : X), (J x - Y x) ^ 2 ∂μ + ∫ (x : X), (Y x - D) ^ 2 ∂μ
+Ruelle.spectralSpread {n : ℕ} (χ : Fin n → ℝ) (b a : ℝ) (bounds : ∀ (i : Fin n), 0 ≤ χ i ∧ χ i ≤ b)
+  (mean : ∑ i, χ i = ↑n * a) : ∑ i, (χ i - a) ^ 2 ≤ 2 * a * Ruelle.gain (∑ i, χ i) (↑n * b)
+Ruelle.slopeControl {F : ℂ → ℂ} {M s : ℝ} (hd : Differentiable ℂ F) (hb : ∀ z ∈ Metric.ball 0 1, ‖F z‖ ≤ M) (hs : 0 < s)
+  (hs' : s < 1) : (F 0).re + s * (deriv F 0).re ≤ ‖F ↑s‖ + 4 * M * s ^ 2
+Ruelle.historySum {ι : Type} [Fintype ι] {N : ℕ} (A : (Fin N → ι) → ℂ) (c : ι → ℝ) (z : ℂ) :
+  Ruelle.history A c z = ∑ w, A w * Complex.exp (z * ↑(∑ j, c (w j) / ↑N))
+Ruelle.historyDeriv {ι : Type} [Fintype ι] {N : ℕ} (A : (Fin N → ι) → ℂ) (c : ι → ℝ) (z : ℂ) :
+  HasDerivAt (Ruelle.history A c) (∑ w, A w * (Complex.exp (z * ↑(∑ j, c (w j) / ↑N)) * ↑(∑ j, c (w j) / ↑N))) z
+Ruelle.historyBound {ι : Type} [Fintype ι] {N : ℕ} {A : (Fin N → ι) → ℂ} {D : ℝ}
+  (h : ∀ (u : ι → ℂ), (∀ (i : ι), ‖u i‖ ≤ 1) → ‖Ruelle.wave A u‖ ≤ D) (c : ι → ℝ) (z : ℂ) (r : ℝ)
+  (hr : ∀ (i : ι), z.re * (c i / ↑N) ≤ r) : ‖Ruelle.history A c z‖ ≤ Real.exp (↑N * r) * D
+Ruelle.rightBoundary {ι : Type} [Fintype ι] {N : ℕ} {A : (Fin N → ι) → ℂ} (hN : 0 < N) (J c : ι → ℝ) (ε : ℝ)
+  (budget : ∑ i, Real.exp (c i) * Real.exp (-J i / 2) ≤ 1)
+  (disp : ∀ (w : Fin N → ι), ‖A w‖ ≤ Real.exp (↑N * ε) * ∏ j, Real.exp (-J (w j) / 2)) (z : ℂ) (hz : z.re = ↑N) :
+  ‖Ruelle.history A (fun i => c i - ε) z‖ ≤ 1
+Ruelle.oneMass {X : Type} [MeasurableSpace X] (μ : MeasureTheory.Measure X) [MeasureTheory.IsProbabilityMeasure μ]
+  (f : X → X) (P : X → Fin 1) (T : ℕ) (w : Fin T → Fin 1) : Ruelle.mass μ P f T w = 1
+Ruelle.oneRate {X : Type} [MeasurableSpace X] (μ : MeasureTheory.Measure X) [MeasureTheory.IsProbabilityMeasure μ]
+  (f : X → X) (P : X → Fin 1) : (∀ (T : ℕ), Ruelle.entropy μ P f T = 0) ∧ Ruelle.rate μ f P = 0
+Ruelle.orbitId {X : Type} (J : X → ℝ) (T : ℕ) (x : X) : Ruelle.orbit id J T x = ↑T * J x
+Ruelle.coinProb : MeasureTheory.IsProbabilityMeasure Ruelle.coin
+Ruelle.coinIntegrable (g : Bool → ℝ) : MeasureTheory.Integrable g Ruelle.coin
+Ruelle.coinMean (g : Bool → ℝ) : ∫ (x : Bool), g x ∂Ruelle.coin = (g true + g false) / 2
+Ruelle.dynamicalSeparation :
+  MeasureTheory.IsProbabilityMeasure Ruelle.coin ∧
+    MeasureTheory.MeasurePreserving id Ruelle.coin Ruelle.coin ∧
+      Measurable Ruelle.trivialCode ∧
+        MeasureTheory.Integrable Ruelle.binaryJ Ruelle.coin ∧
+          (∀ (T : ℕ), Ruelle.entropy Ruelle.coin Ruelle.trivialCode id T = 0) ∧
+            (∫ (x : Bool), Ruelle.binaryJ x ∂Ruelle.coin) / 2 = Ruelle.rate Ruelle.coin id Ruelle.trivialCode ∧
+              ¬Ruelle.MomentBounds Ruelle.coin id Ruelle.trivialCode Ruelle.binaryJ ∧
+                ¬Ruelle.TubeBounds Ruelle.coin id Ruelle.trivialCode Ruelle.binaryJ
+def Ruelle.IsPartition : {V : Type} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : InnerProductSpace ℂ V] → {ι : Type} → [Fintype ι] → (ι → V →L[ℂ] V) → (V ≃ₗᵢ[ℂ] V) → Prop :=
+fun {V} [NormedAddCommGroup V] [InnerProductSpace ℂ V] {ι} [Fintype ι] B U =>
+  ∑ i, B i = Ruelle.stepMap U ∧
+    (∀ (v : V), ∑ i, ‖(B i) v‖ ^ 2 ≤ ‖v‖ ^ 2) ∧ ∀ (z : ι → ℂ), (∀ (i : ι), ‖z i‖ ≤ 1) → ‖∑ i, z i • B i‖ ≤ 1
+def Ruelle.Disperses : {V : Type} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : InnerProductSpace ℂ V] → {ι : Type} → (ℕ → ℕ) → (ℕ → ι → V →L[ℂ] V) → (ℕ → V →L[ℂ] V) → (ι → ℝ) → Prop :=
+fun {V} [NormedAddCommGroup V] [InnerProductSpace ℂ V] {ι} N B P J =>
+  ∀ (ε : ℝ),
+    0 < ε →
+      ∀ᶠ (k : ℕ) in Filter.atTop,
+        ∀ (w : Fin (N k) → ι),
+          ‖Ruelle.wordOp (B k) (N k) w * P k‖ ≤ Real.exp (↑(N k) * ε) * ∏ j, Real.exp (-J (w j) / 2)
+def Ruelle.stepMap : {V : Type} →
+  [inst : NormedAddCommGroup V] → [inst_1 : InnerProductSpace ℂ V] → (V ≃ₗᵢ[ℂ] V) → V →L[ℂ] V :=
+fun {V} [NormedAddCommGroup V] [InnerProductSpace ℂ V] U => U.toLinearIsometry.toContinuousLinearMap
+def Ruelle.matrixWord : {V : Type} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : InnerProductSpace ℂ V] → {ι : Type} → (ι → V →L[ℂ] V) → (V →L[ℂ] V) → V → (n : ℕ) → (Fin n → ι) → ℂ :=
+fun {V} [NormedAddCommGroup V] [InnerProductSpace ℂ V] {ι} B P ψ n => Ruelle.amplitude B (P ψ) ((innerSL ℂ) ψ) n
+def Ruelle.observed : {V : Type} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : InnerProductSpace ℂ V] →
+      {ι : Type} → [Fintype ι] → [DecidableEq ι] → (ι → V →L[ℂ] V) → (V →L[ℂ] V) → V → ℕ → (ι → ℝ) → ℝ :=
+fun {V} [NormedAddCommGroup V] [InnerProductSpace ℂ V] {ι} [Fintype ι] [DecidableEq ι] B P ψ n c =>
+  ∑ i, Ruelle.occupation (Ruelle.matrixWord B P ψ n) i * c i
+def Ruelle.splitCost : Fin 2 → ℝ :=
+fun i => if i = 0 then 3 * Real.log 2 else Real.log 2
+def Ruelle.twist : Fin 2 → ℂ :=
+fun i => if i = 0 then (1 + Complex.I) / 2 else (1 - Complex.I) / 2

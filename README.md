@@ -4,7 +4,7 @@ Archive: https://doi.org/10.5281/zenodo.25679154 (Concept DOI: https://doi.org/1
 
 Qian Peng and Peiwei Wu  
 December 27, 2026  
-Correspondence to [Qian Peng](mailto:z5682221@gmail.com)
+Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
 [Paper](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py) · [Citation metadata](CITATION.cff)
 
@@ -54,3 +54,7 @@ python3 -I -B verify.py
 The bibliography is in the source. The Python program is self-contained. It runs 57,092 exact finite checks in 51 groups. The signed four-state example compares an enumeration of words through length eight with derivatives of a matrix power. The real-tilt norm check uses a single input vector. Other tests cover finite partitions, logarithmic time arithmetic, curvature inequalities, rank-one multiplicities and a discrete index form. The Walsh checks compute all words of lengths one through six on registers of one to three digits.
 
 These diagnostics do not certify the entropy theorems, the analytic dispersion estimate or the limiting metric argument. The proofs are analytic.
+
+## Lean 4 formalization (`v1.0.1`)
+
+The companion Lean 4 archive (`lean4_L272_v101.tar.gz`, attached to release `v1.0.1` and archived on Zenodo, with core sources also in `lean4/`) formalizes the fixed-operator Hilbert-space interpolation, ordered-history score, and Kolmogorov–Sinai entropy transfer mechanism together with explicit converse examples (`50,064` declarations checked in `nanoda_bin`, `0` errors, standard axioms only). As documented in `lean4/SCOPE.md`, the geometric flow construction, microlocal dispersion estimates, metric deformation, and full Theorems 1 and 3 remain analytic.

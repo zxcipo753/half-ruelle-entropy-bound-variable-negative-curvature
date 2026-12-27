@@ -1,0 +1,954 @@
+{
+  "title": "The half-Ruelle entropy bound for quantum limits in variable negative curvature",
+  "bundle": "L272",
+  "byline": "Qian Peng and Peiwei Wu",
+  "authors": [
+    "Qian Peng",
+    "Peiwei Wu"
+  ],
+  "corresponding_author": {
+    "name": "Qian Peng",
+    "email": "qianpeng@student.unimelb.edu.au"
+  },
+  "doi": "10.5281/zenodo.25679154",
+  "concept_doi": "10.5281/zenodo.25679153",
+  "paper_complete": false,
+  "scope": "Conditional fixed-operator Hilbert score and KS implication with explicit converse counterexamples. See SCOPE.md.",
+  "manuscript_sha256": {
+    "main.tex": "0a460389aa242a11048944577d62c929794f9a82e6b5daf5b39977238db03ce9",
+    "verify.py": "554af98aa7bc448d4e361fffbcdc8ed4e0a504a6bba48fae8eda9326aec0aeea",
+    "README.md": "efd45502470d06b5dce78ec2364607521de7842f966cc5261fe1162e88683677",
+    "CITATION.cff": "a61bdde088dadb5c934926a6c67a833f654d954eadebc0c1a60ec21509c692fb"
+  },
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "metadata": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "version": "4.35.0"
+    }
+  },
+  "modules": [
+    "Ruelle",
+    "Ruelle.Dispersion",
+    "Ruelle.EndToEnd",
+    "Ruelle.Entropy",
+    "Ruelle.Example",
+    "Ruelle.Exterior",
+    "Ruelle.Finite",
+    "Ruelle.Geometry",
+    "Ruelle.Hilbert",
+    "Ruelle.Interpolation",
+    "Ruelle.KS",
+    "Ruelle.Letters",
+    "Ruelle.Model",
+    "Ruelle.Operators",
+    "Ruelle.Reset",
+    "Ruelle.Score",
+    "Ruelle.Separation",
+    "Ruelle.Shift",
+    "Ruelle.Spectrum",
+    "Ruelle.Strip",
+    "Ruelle.Witness"
+  ],
+  "theorem_count": 116,
+  "root_count": 162,
+  "roots": [
+    "Ruelle.absorbRemainder",
+    "Ruelle.fixedOperatorKS",
+    "Ruelle.coreCost",
+    "Ruelle.orbit",
+    "Ruelle.invariantIntegral",
+    "Ruelle.orbitMean",
+    "Ruelle.changeVolume",
+    "Ruelle.letterLower",
+    "Ruelle.itinerary",
+    "Ruelle.atom",
+    "Ruelle.mass",
+    "Ruelle.entropy",
+    "Ruelle.rate",
+    "Ruelle.atomMeasurable",
+    "Ruelle.nameIntegral",
+    "Ruelle.massSum",
+    "Ruelle.positiveName",
+    "Ruelle.entropyUpper",
+    "Ruelle.score",
+    "Ruelle.BlockMoment",
+    "Ruelle.Tube",
+    "Ruelle.TubeBounds",
+    "Ruelle.MomentBounds",
+    "Ruelle.scoreIntegral",
+    "Ruelle.tubeMoment",
+    "Ruelle.blockBound",
+    "Ruelle.momentRate",
+    "Ruelle.halfRuelle",
+    "Ruelle.coding",
+    "Ruelle.bitPrice",
+    "Ruelle.bitLetter",
+    "Ruelle.bitSupport",
+    "Ruelle.expansion",
+    "Ruelle.bitOrbit",
+    "Ruelle.bitFloor",
+    "Ruelle.priceSum",
+    "Ruelle.scalarStep",
+    "Ruelle.scalarNorm",
+    "Ruelle.scalarSum",
+    "Ruelle.scalarPhase",
+    "Ruelle.scalarDispersion",
+    "Ruelle.bitMean",
+    "Ruelle.identityBlock",
+    "Ruelle.scalarPartition",
+    "Ruelle.binaryFixedKS",
+    "Ruelle.exteriorError",
+    "Ruelle.occupationError",
+    "Ruelle.firstJet",
+    "Ruelle.insertion",
+    "Ruelle.placements",
+    "Ruelle.entry",
+    "Ruelle.signedControl",
+    "Ruelle.phaseLoss",
+    "Ruelle.timeFloor",
+    "Ruelle.rankOne",
+    "Ruelle.rankTable",
+    "Ruelle.mixedSpectrum",
+    "Ruelle.compactGain",
+    "Ruelle.continuedOrbit",
+    "Ruelle.radialBound",
+    "Ruelle.riccati",
+    "Ruelle.indexComparison",
+    "Ruelle.traceGain",
+    "Ruelle.concentration",
+    "Ruelle.stepMap",
+    "Ruelle.IsPartition",
+    "Ruelle.letterBound",
+    "Ruelle.matrixWord",
+    "Ruelle.Disperses",
+    "Ruelle.stripEstimate",
+    "Ruelle.observed",
+    "Ruelle.interpolatedScore",
+    "Ruelle.operatorScore",
+    "Ruelle.polynomialStrip",
+    "Ruelle.occupation",
+    "Ruelle.insertionMean",
+    "Ruelle.entropyNonneg",
+    "Ruelle.entropySubadditive",
+    "Ruelle.rateLimit",
+    "Ruelle.ks",
+    "Ruelle.partitionLeKS",
+    "Ruelle.partitionMass",
+    "Ruelle.smoothCost",
+    "Ruelle.floorJ",
+    "Ruelle.orbitOscillation",
+    "Ruelle.floorMean",
+    "Ruelle.equalRate",
+    "Ruelle.walshLoss",
+    "Ruelle.walshCount",
+    "Ruelle.wordOp",
+    "Ruelle.amplitude",
+    "Ruelle.wavePower",
+    "Ruelle.totalAmplitude",
+    "Ruelle.coefficientBound",
+    "Ruelle.singleInsertion",
+    "Ruelle.occupationInsertions",
+    "Ruelle.basisOne",
+    "Ruelle.pairNorm",
+    "Ruelle.rejectBanachRankOneReset",
+    "Ruelle.Moment",
+    "Ruelle.meanScore",
+    "Ruelle.momentSeparation",
+    "Ruelle.cancelPrice",
+    "Ruelle.wordMass",
+    "Ruelle.pricedScore",
+    "Ruelle.splitCost",
+    "Ruelle.allFairScores",
+    "Ruelle.repeatedFailure",
+    "Ruelle.fairObservation",
+    "Ruelle.rejectReverseOperatorScore",
+    "Ruelle.twist",
+    "Ruelle.rejectReversePolydisk",
+    "Ruelle.fair",
+    "Ruelle.fairProb",
+    "Ruelle.bits",
+    "Ruelle.bitsProb",
+    "Ruelle.shift",
+    "Ruelle.readBit",
+    "Ruelle.readMeasurable",
+    "Ruelle.shiftPreserves",
+    "Ruelle.readIterate",
+    "Ruelle.bitMass",
+    "Ruelle.bitEntropy",
+    "Ruelle.bitRate",
+    "Ruelle.constantTubes",
+    "Ruelle.zeros",
+    "Ruelle.zerosMeasurable",
+    "Ruelle.burst",
+    "Ruelle.burstMean",
+    "Ruelle.zeroRun",
+    "Ruelle.burstFailure",
+    "Ruelle.positiveSeparation",
+    "Ruelle.akn",
+    "Ruelle.gain",
+    "Ruelle.gainIdentity",
+    "Ruelle.deficits",
+    "Ruelle.spectralGain",
+    "Ruelle.varianceGain",
+    "Ruelle.decomposition",
+    "Ruelle.totalDeficit",
+    "Ruelle.pesinMixture",
+    "Ruelle.quarterExample",
+    "Ruelle.pesinSaturation",
+    "Ruelle.jacobianVariance",
+    "Ruelle.spectralSpread",
+    "Ruelle.slopeControl",
+    "Ruelle.wave",
+    "Ruelle.history",
+    "Ruelle.historySum",
+    "Ruelle.historyDeriv",
+    "Ruelle.historyBound",
+    "Ruelle.rightBoundary",
+    "Ruelle.oneMass",
+    "Ruelle.oneRate",
+    "Ruelle.orbitId",
+    "Ruelle.coin",
+    "Ruelle.coinProb",
+    "Ruelle.coinIntegrable",
+    "Ruelle.coinMean",
+    "Ruelle.binaryJ",
+    "Ruelle.trivialCode",
+    "Ruelle.dynamicalSeparation"
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "theorem_axioms": {
+    "Ruelle.absorbRemainder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.fixedOperatorKS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.coreCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.invariantIntegral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.orbitMean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.changeVolume": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.letterLower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.atomMeasurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.nameIntegral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.massSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.positiveName": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.entropyUpper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.scoreIntegral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.tubeMoment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.blockBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.momentRate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.halfRuelle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.bitOrbit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.bitFloor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.priceSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.scalarNorm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.scalarSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.scalarPhase": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.scalarDispersion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.bitMean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.identityBlock": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.scalarPartition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.binaryFixedKS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.exteriorError": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.occupationError": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.insertion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.placements": [
+      "propext"
+    ],
+    "Ruelle.signedControl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.phaseLoss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.timeFloor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.rankOne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.rankTable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.mixedSpectrum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.compactGain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.continuedOrbit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.radialBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.riccati": [],
+    "Ruelle.indexComparison": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.traceGain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.concentration": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.letterBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.stripEstimate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.interpolatedScore": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.operatorScore": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.polynomialStrip": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.insertionMean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.entropyNonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.entropySubadditive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.rateLimit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.partitionLeKS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.partitionMass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.smoothCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.orbitOscillation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.floorMean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.equalRate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.walshLoss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.walshCount": [
+      "propext"
+    ],
+    "Ruelle.wavePower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.totalAmplitude": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.coefficientBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.singleInsertion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.occupationInsertions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.pairNorm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.rejectBanachRankOneReset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.meanScore": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.momentSeparation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.cancelPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.wordMass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.pricedScore": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.allFairScores": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.repeatedFailure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.fairObservation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.rejectReverseOperatorScore": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.rejectReversePolydisk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.fairProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.bitsProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.readMeasurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.shiftPreserves": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.readIterate": [],
+    "Ruelle.bitMass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.bitEntropy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.bitRate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.constantTubes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.zerosMeasurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.burstMean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.zeroRun": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.burstFailure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.positiveSeparation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.gainIdentity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.deficits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.spectralGain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.varianceGain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.decomposition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.totalDeficit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.pesinMixture": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.quarterExample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.pesinSaturation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.jacobianVariance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.spectralSpread": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.slopeControl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.historySum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.historyDeriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.historyBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.rightBoundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.oneMass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.oneRate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.orbitId": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.coinProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.coinIntegrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.coinMean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ruelle.dynamicalSeparation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "project_axioms": 0,
+  "project_opaques": 0,
+  "project_unsafe": 0,
+  "lean_options": {
+    "warningAsError": true,
+    "relaxedAutoImplicit": false,
+    "autoImplicit": false
+  },
+  "unpermitted_axiom_hard_error": true,
+  "independent_fidelity_review": false,
+  "gates_passed": 4,
+  "gates": {
+    "cold_build": [
+      "build",
+      "axioms",
+      "statements"
+    ],
+    "leanchecker": [
+      "leanchecker"
+    ],
+    "export_replay": [
+      "export",
+      "paranoid"
+    ],
+    "nanoda": [
+      "nanoda"
+    ]
+  },
+  "stages": {
+    "build": {
+      "exit_code": 0,
+      "elapsed_seconds": 34,
+      "command": "lake --wfail build",
+      "log": "evidence/build.log",
+      "sha256": "d2eda60ab1bef5d56bdd717926dda763587b10412325887c61442fcb14cdfc17"
+    },
+    "axioms": {
+      "exit_code": 0,
+      "elapsed_seconds": 3,
+      "command": "lake env lean -j 4 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true Audit.lean",
+      "log": "evidence/axioms.log",
+      "sha256": "a11f777a0ba7cffd7722d273d92ca76f9997cc1d0264a3ac90a8ed207092c2c3"
+    },
+    "statements": {
+      "exit_code": 0,
+      "elapsed_seconds": 4,
+      "command": "lake env lean -j 4 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true Statements.lean",
+      "log": "evidence/statements.log",
+      "sha256": "6f7ad67f0792cee1d36b33bf08cbd55accd7496841ec541c858253b90a1e2083"
+    },
+    "leanchecker": {
+      "exit_code": 0,
+      "elapsed_seconds": 25,
+      "command": "lake env leanchecker --verbose",
+      "log": "evidence/leanchecker.log",
+      "sha256": "b0a700b93dd0d39ac40bc307b8e7f0b431fa467a5f985fc8aa55ea4dd2f1db10"
+    },
+    "export": {
+      "exit_code": 0,
+      "elapsed_seconds": 22,
+      "command": "bash -c lake env leanexport Ruelle -- $(cat evidence/roots.txt) > Ruelle.ndjson",
+      "log": "evidence/export.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "paranoid": {
+      "exit_code": 0,
+      "elapsed_seconds": 101,
+      "command": "lake env leanchecker-paranoid --from-export Ruelle.ndjson",
+      "log": "evidence/paranoid.log",
+      "sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead"
+    },
+    "nanoda": {
+      "exit_code": 0,
+      "elapsed_seconds": 43,
+      "command": "lake env nanoda_bin nanoda.json",
+      "log": "evidence/nanoda.log",
+      "sha256": "bc71e343fd9f1f0f2e6978a89edfb036ba94f2b9187c82c8b83cf75ee8741208"
+    },
+    "compress": {
+      "exit_code": 0,
+      "elapsed_seconds": 10,
+      "command": "xz -T3 -2 -kf Ruelle.ndjson",
+      "log": "evidence/compress.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "exported_declarations": 50064,
+  "raw_export_sha256": "348182e0d13e5c8870540853a9529328f795420e69e36fae8a10574b4c8e350b",
+  "compressed_export_sha256": "f4bc056395e0b1ac790303e30d9d56acb289be15bd1d871d94b6b90bb5865159",
+  "raw_export_removed": true,
+  "finite_checks": {
+    "checks": 57092,
+    "groups": 51,
+    "kind": "Python diagnostics"
+  },
+  "files_sha256": {
+    "Audit.lean": "57d60a9ecde58ab3a635047f94f5b9875ee4117965f6112c1f7098f29d36757b",
+    "LICENSE": "aacd8f21f8fc547d9c9cf0e57f397ffc1783bdaf9208d70520be6935ec930756",
+    "README.md": "4e9ab5184d9bf6ded0eb699f6ced60591984302b81f68b890dc4a35b1c646fe5",
+    "Ruelle/Dispersion.lean": "48236b14b9de3aca3bd2db8ee5fee5427a53963cf925ef429f20ad7ff4a37a80",
+    "Ruelle/EndToEnd.lean": "dae6055a80a195c3a6d3fedfbba5786e0baab6a8d486dfd0d8dea36838ef7d34",
+    "Ruelle/Entropy.lean": "9b91b7f84341f57a1b14ff06240aa8ff45279e9490f90c4e2bd0fbd844a9e52c",
+    "Ruelle/Example.lean": "f8ce2dd56b2e45d568ef03017818c2489dc072fdf759ceac8d43906acc6a1682",
+    "Ruelle/Exterior.lean": "6a599bd6a877aa67c40b0591f92fa02af99c6923de902c5168b9fa5834104419",
+    "Ruelle/Finite.lean": "7ef141094dd91bfd173f7daba9cd1d99c8ba9826abad31ce207e333cc313f66f",
+    "Ruelle/Geometry.lean": "c642413a4d6eba598609f9ac4afc623d00f68e40cca93a5748d071e307b03a08",
+    "Ruelle/Hilbert.lean": "0b40ca75c971a9e9a41e2b7cf85fbf2611995a0fb86a61c9e6a63a158a2ab16f",
+    "Ruelle/Interpolation.lean": "3298335bcc03eeb71c67bf4d0e773953fb5f893993ed20ded3ab50962b33f3b3",
+    "Ruelle/KS.lean": "8f96036a54ab458aa849fa7b253df9f8f36504c83c1cf503a147ce4175ced70e",
+    "Ruelle/Letters.lean": "2692f32b64c5854aaf00d7a1e27fccb9249116da162081203b57215077e16ad4",
+    "Ruelle/Model.lean": "d0fea9702f1b4ab8ab76d86a27024ad3ecbb68c998f9b15a8a318262aa70180e",
+    "Ruelle/Operators.lean": "aa53f48c85d4fb4bff23949a331fd5af9532e1c2ec510247057387979c9300f4",
+    "Ruelle/Reset.lean": "2df62478f92cd8a0fc6eb379b1a791c4702615b24f8542fd4359737afd55ade0",
+    "Ruelle/Score.lean": "db3e89fa7fb1e5d64eeee5a79f775bbf4cc7a2467c1521bae93549c9f071d4e2",
+    "Ruelle/Separation.lean": "a14d2d8f7e316b835b91435364502b960fe26738d677ad2dd38942c1f6b972be",
+    "Ruelle/Shift.lean": "24d4f21a38470f16c2a0fbe4d7dbaf344aea9a63f19bc5ae9ff042e0c1874f43",
+    "Ruelle/Spectrum.lean": "4b4a90584b8953eac2cd4b406ce192f528d79f5f0f1cebe249fa6715cf75c70b",
+    "Ruelle/Strip.lean": "3e34be0a3a7332bf4c386e4dfe15d80d1266694126149d1876fbcf9205b13cf9",
+    "Ruelle/Witness.lean": "8aba6f57c8315075a9ce2ff82d503485cd90dbc95f5b8f69211a86ce6173eebc",
+    "Ruelle.lean": "be4a83c83af645921fb54f01226bbc3532976eb8e2e623e5a21ddadb645a4ba7",
+    "Ruelle.ndjson.xz": "f4bc056395e0b1ac790303e30d9d56acb289be15bd1d871d94b6b90bb5865159",
+    "SCOPE.md": "07d51d50c1c34ac836631134f03c6e858ecc218663067d80394501addfa13c86",
+    "Statements.lean": "f0c18f246d5c4a87baf32d213ce3b29b5d2d2ac2ad0aa9a0d0c6ce481f8c0168",
+    "evidence/axioms.log": "a11f777a0ba7cffd7722d273d92ca76f9997cc1d0264a3ac90a8ed207092c2c3",
+    "evidence/build.log": "d2eda60ab1bef5d56bdd717926dda763587b10412325887c61442fcb14cdfc17",
+    "evidence/compress.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/compressed.sha256": "2b7cb3c302fb42ea3b540193c3063e70d3157b674a410fdf12fe8defd13f0c66",
+    "evidence/declarations.json": "c5e1227b2af04be467d958fe6b47ddc37ee72fe46f883881b5cf4412478fc18e",
+    "evidence/environment.log": "8deea83fc15ff40d5704eee04ebe4449fb8ebbc3dce224e511813686c6b45e08",
+    "evidence/export.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/export.sha256": "a4de94b04355ab807c65e6b9ef9432427099d955ae79a3b63dce0996344241b2",
+    "evidence/finite.log": "67650ebd2204ca3ef5821efd36cf8a80ccdee16807e7f9b4efb346fbaec42ac3",
+    "evidence/inputs.sha256": "7de4068756b7d243096c6fc9c58bc351e7a3540163c44f4e85ac9f4f96da4c5d",
+    "evidence/leanchecker.log": "b0a700b93dd0d39ac40bc307b8e7f0b431fa467a5f985fc8aa55ea4dd2f1db10",
+    "evidence/metadata.json": "7da7c771f6988291409fd4664a350ddc76b76488b7e95f14c4fb7035b72af539",
+    "evidence/nanoda.log": "bc71e343fd9f1f0f2e6978a89edfb036ba94f2b9187c82c8b83cf75ee8741208",
+    "evidence/options.json": "f3045edb49edab69a9421cfe54d517e41e43e422a56360a500457a5e634fc881",
+    "evidence/paranoid.log": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+    "evidence/roots.txt": "5b3e25798b069727a8fe80e12944eba2a9c1eb04b15a6df0d383d8232fd5987c",
+    "evidence/roundtrip.log": "51b557d0f45bfb1c6fb28c3d2c7d5bc0d471233664220e228f830f6fe69d1110",
+    "evidence/stages.log": "60197e52c5b0bf865f38846e0d9b1fd4bf915b5998e0aebd2c591420a20fd11d",
+    "evidence/statements.log": "6f7ad67f0792cee1d36b33bf08cbd55accd7496841ec541c858253b90a1e2083",
+    "evidence/tools.sha256": "301b9c29f3c896b634628e90a184263645f37b4375b723d81af4726c48e58228",
+    "lake-manifest.json": "24dafae5543b9cb4893acebd0f2721efc5c007f4b413f79ec953dce7728d7c8f",
+    "lakefile.toml": "9ff969c4c1c42ac750617232486ffe9cb834c451a3623d35ff6187e65348643a",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "manuscript.sha256": "02309856085d935788e7cfa9ea1021f1f57637903426ab766d4ed619eeab954e",
+    "nanoda.json": "a7bb79a1d468fa5eea895468f2b84955091d5c6dc45951737d4a2038727c6b45",
+    "receipt.py": "356e57a47297f30473d64419750081b61e621c450001c1454ad64bd9c71e3a3b",
+    "scan_export.py": "fecc22b9b265a47e7a2bcb7ecdacc3fa9f4aa9ff4e224cfd0acbda53750c8af5",
+    "verify.py": "554af98aa7bc448d4e361fffbcdc8ed4e0a504a6bba48fae8eda9326aec0aeea",
+    "verify.sh": "2e1c13a534906f62c341d5ebf972309a85ec75fe6eb8b8b6f9723153ba1c0842"
+  }
+}

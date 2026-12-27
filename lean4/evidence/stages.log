@@ -1,0 +1,8 @@
+build 0 34 lake --wfail build
+axioms 0 3 lake env lean -j 4 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true Audit.lean
+statements 0 4 lake env lean -j 4 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true Statements.lean
+leanchecker 0 25 lake env leanchecker --verbose
+export 0 22 bash -c lake env leanexport Ruelle -- $(cat evidence/roots.txt) > Ruelle.ndjson
+paranoid 0 101 lake env leanchecker-paranoid --from-export Ruelle.ndjson
+nanoda 0 43 lake env nanoda_bin nanoda.json
+compress 0 10 xz -T3 -2 -kf Ruelle.ndjson

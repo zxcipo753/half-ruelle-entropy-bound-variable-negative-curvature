@@ -1,0 +1,14 @@
+2026-12-27T12:08:27Z
+Cpus_allowed_list:	4-11
+project build and config absent, dependency cache retained
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+ 15
+LEAN_NUM_THREADS=4
+OPENBLAS_NUM_THREADS=1
+CUDA_VISIBLE_DEVICES=
+LAKE_JOBS=4
+OMP_NUM_THREADS=1
+RAYON_NUM_THREADS=4
+MKL_NUM_THREADS=1

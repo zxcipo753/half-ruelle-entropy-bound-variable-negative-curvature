@@ -1,0 +1,53 @@
+    16  Fourier orthogonality
+    64  Riccati trace gain
+   650  Schur complement inverse
+     1  absolute mass is not probability
+     8  absolute right boundary
+ 16380  all-time word inequality
+    26  angular series
+   108  block projector
+    64  bounded positive shapes
+   162  core and complement bound
+     1  curvature matrices do not commute
+     8  destructive interference
+   324  discrete index comparison
+     8  double insertion bound
+   972  equality criterion
+ 16380  exact ordered norm
+    24  expanded word vs product derivative
+    24  exponential majorant
+   108  fair two-digit cylinders
+    80  floor length
+  1344  imaginary boundary convexity
+     3  invariant Walsh state
+     1  invariant vector
+    64  left right factors matter
+     6  letter cancellation
+    64  matrix Riccati difference
+   972  mixture gain
+     1  noninvariant input control
+     8  normalization at zero
+   374  orbit concentration inequality
+     1  ordered sign control
+     1  orthogonal signed transfer
+ 16380  orthogonal surviving columns
+   650  positive discrete index form
+    80  prefactor per insertion
+     2  price mass
+    36  product price sum
+   459  radial numerator
+    29  rank-one bound
+     8  real tilt vs word expansion
+   320  second derivative placement count
+     8  single insertion average
+     1  square partition fails linear test
+    29  strict rank-one gain
+    81  strict trace when perturbed
+     1  trace alone fails comparison
+     1  two boundaries normalized
+   216  two-rate exact half
+   216  two-rate tensor dispersion
+   320  weighted remainder power
+     8  weighted vector norm at real tilt
+PASS  57092 exact finite checks in 51 groups
+Finite diagnostics only. No entropy theorem or positive gap is machine-certified.
